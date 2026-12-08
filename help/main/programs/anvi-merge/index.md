@@ -69,6 +69,8 @@ anvi&#45;merge &#45;c cool_contigs.db \
 
 This will put all of the output files (the final <span class="artifact-n">[profile-db](/help/main/artifacts/profile-db)</span> as well as a <span class="artifact-n">[misc-data-items-order](/help/main/artifacts/misc-data-items-order)</span> which is the result of your hierarchical clustering and describes the order to display your contigs in) into the folder `cool_contigs_merge `.
 
+The auxiliary data files (`AUXILIARY-DATA.db`) of the single profiles are merged as well. If the single profiles include read identity histograms (see <span class="artifact-p">[anvi-profile](/help/main/programs/anvi-profile)</span>), the merged profile will include them only if all single profiles have them. Otherwise, `anvi-merge` will let you know which samples lack them, and continue merging everything else.
+
 
 ## Other Parameters
 

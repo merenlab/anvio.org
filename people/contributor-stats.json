@@ -1,6 +1,6 @@
 {
     "meren": {
-        "total_commits": 8318,
+        "total_commits": 8321,
         "commits_per_year": {
             "2014": 309,
             "2015": 1064,
@@ -14,7 +14,7 @@
             "2023": 227,
             "2024": 238,
             "2025": 526,
-            "2026": 596
+            "2026": 599
         },
         "top_file": "anvio/dbops.py",
         "latest_commit_message": "fix icon classes so they are correct",
@@ -110,7 +110,7 @@
         "latest_commit_date": "31 July 2025"
     },
     "ivagljiva": {
-        "total_commits": 2703,
+        "total_commits": 2751,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -124,12 +124,12 @@
             "2023": 174,
             "2024": 221,
             "2025": 315,
-            "2026": 188
+            "2026": 236
         },
         "top_file": "anvio/kegg.py",
-        "latest_commit_message": "new default kegg snapshot, downloaded yesterday",
-        "latest_commit_hash": "78cfe96755dd0f26ccee975fa2a90fd9c104a424",
-        "latest_commit_date": "18 November 2026"
+        "latest_commit_message": "smoother histograms in anvi-summarize output (matches inspect page via a python port of the d3 lineMonotone function)",
+        "latest_commit_hash": "0e91aaffe269a5f151c0286f174dc534ba47eaa4",
+        "latest_commit_date": "07 December 2026"
     },
     "moritzbuck": {
         "total_commits": 3,

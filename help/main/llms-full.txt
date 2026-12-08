@@ -2,13 +2,13 @@
 
 > anvi'o is an open-source platform for microbial 'omics. This file contains the help pages for every anvi'o workflow, program, and artifact (the files and concepts programs use and produce). Each entry is a level-two section titled `<name> (<kind>)`.
 
-Generated 07 Dec 26 04:08:04 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
+Generated 08 Dec 26 04:07:51 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
 
 - Anvi'o version: eunice (v9-dev)
 - Profile DB version: 43
 - Contigs DB version: 25
 - Genes DB version: 8
-- Auxiliary data storage version: 2
+- Auxiliary data storage version: 3
 - Pan DB version: 21
 - Pangraph DB version: 8
 - Genome data storage version: 8
@@ -10952,6 +10952,8 @@ anvi-merge -c cool_contigs.db \
 
 This will put all of the output files (the final profile-db as well as a misc-data-items-order which is the result of your hierarchical clustering and describes the order to display your contigs in) into the folder `cool_contigs_merge `.
 
+The auxiliary data files (`AUXILIARY-DATA.db`) of the single profiles are merged as well. If the single profiles include read identity histograms (see anvi-profile), the merged profile will include them only if all single profiles have them. Otherwise, `anvi-merge` will let you know which samples lack them, and continue merging everything else.
+
 
 ### Other Parameters
 
@@ -11099,6 +11101,8 @@ Of course, we will always suggest that migrating safely is better, because fewer
 ```
 anvi-migrate --migrate-quickly *.db
 ```
+Please note that the auxiliary data file (`AUXILIARY-DATA.db`) that sits next to a profile database is a database of its own, with its own version, so it needs to be migrated as well. Using `*.db` as in the examples above takes care of it.
+
 Please remember that by living life in the fast lane, you forego your safety net. On the rare occasion that the migration does fail, this program will let you know what happened, leave you with a database that has a `.broken` file extension. In this unlikely event, you can always reach out to us.
 
 ### Migrating to a specific version
@@ -11648,9 +11652,10 @@ This program **creates a single-profile-db from a bam-file and contigs-db**.
 Once you have a single-profile-db, you can run programs like anvi-cluster-contigs, anvi-estimate-metabolism, and anvi-gen-gene-level-stats-databases, as well as use the interactive interface with anvi-interactive. If you want to run these same contigs against multiple BAM files (because you have multiple samples), you'll combine your single-profile-dbs into a profile-db after you've created them all using anvi-merge. See the pages for single-profile-db or profile-db for more you can do with these artifacts.
 
 In short, this program runs various analyses on the contigs in your contigs-db and how they relate to the sample information stored in the bam-file you provided. It then stores this information into a single-profile-db. Specifically, this program calculates
-* coverage per nucleotide position (if you're unsure what coverage refers to, check out [this page](http://merenlab.org/vocabulary/#coverage))
+* coverage per nucleotide position (if you're unsure what coverage refers to, check out [this page](http://merenlab.org/vocabulary/#coverage)), which gets stored in an accompanying auxiliary database (`AUXILIARY-DATA.db`)
 * single-nucleotide, single-codon, and single-amino acid variants (You can find all of those terms on the vocab page linked above, as well as a more detailed explaination [here](http://merenlab.org/2015/07/20/analyzing-variability/#an-intro-to-single-nucleotidecodonamino-acid-variation))
 * structural variants such as insertions or deletions
+* histograms of the percent identity of reads to the reference, for each split (see [below](#read-identity-histograms)). These also get stored in the auxiliary database.
 
 ### Basic Usage
 
@@ -11699,6 +11704,18 @@ Before profiling begins, anvi-profile automatically scans the BAM index to ident
 
 This is particularly useful when profiling against a large reference database (such as a collection of MAGs) where most contigs in the contigs-db will have zero coverage from any individual metagenome. By skipping these contigs early, anvi'o avoids loading unnecessary data into memory. If you also provide a `--contigs-of-interest` file, anvi'o will take the intersection of contigs with coverage and your contigs of interest.
 
+#### Read identity histograms
+
+While profiling, anvi-profile also counts how many reads in each split have a given percent identity to the reference, and stores these counts as a histogram per split in the auxiliary data file (`AUXILIARY-DATA.db`) next to the resulting single-profile-db. Histogram bins are 0.5% wide and start at 80%, so that the first bin holds reads with a percent identity of at least 80% and less than 80.5%, and so on, up to the bin that starts at 99.5%. A final bin holds the reads that are 100% identical to the reference. Reads with a percent identity below 80% are not in any bin, but their number is stored for each split as well.
+
+The percent identity of a read is the percentage of its aligned positions (i.e., those consumed by both the read and the reference) where the read base matches the reference base. Insertions, deletions, and soft-clipped bases are not considered, so a read with indels but no mismatches has 100% identity. This is the same calculation as for `--min-percent-identity` (see [below](#filter-reads)), and it requires reads in the bam-file to have an `MD` or an `NM` tag (or CIGAR strings that use the `=` and `X` operations instead of `M`). Most read aligners add these tags by default. If your BAM file lacks them, anvi-profile will warn you and profile your sample as usual, but without storing read identity histograms. You can add `MD` and `NM` tags to an existing BAM file with `samtools calmd`.
+
+Only the reads that are used for profiling are counted in these histograms, so reads removed by `--min-percent-identity` or `--fetch-filter` are not included. Just like for the number of reads per split stored in the single-profile-db, each read is counted in exactly one split.
+
+When you merge single profiles with anvi-merge, the merged profile-db will include read identity histograms only if all of the single profiles have them.
+
+anvi-summarize uses these histograms to report the peak read identity of each bin alongside its discov score (with `--report-discov`), which can help you tell how closely related the population in a sample is to the bin (see discov-stats).
+
 ### Analysis Parameters
 
 Changing these will affect the way that your sequences are analyzed.
@@ -11716,6 +11733,8 @@ For instance, if you wish to work only with contigs that have more than a certai
 #### Filter reads
 
 You can also ignore reads in your BAM file with a percent identity to the reference less than some threshold using the flag `--min-percent-identity`.  By default, all reads are used.
+
+The percent identity of a read is calculated from its aligned positions only, ignoring insertions, deletions, and soft-clipped bases (see [read identity histograms](#read-identity-histograms) for details). For this, reads must have an `MD` or an `NM` tag (or CIGAR strings that use the `=` and `X` operations instead of `M`), otherwise anvi-profile will not accept this flag.
 
 For example, the following code will only look at contigs longer than 2000 nts and will ignore BAM file reads with less than 95 percent identity to the reference:
 
@@ -11963,6 +11982,22 @@ This produces an additional file named `OUTPUT-WINDOWS.txt` with one row per win
 In genome mode, the contigs of a bin are concatenated before being divided into windows, so a window can span the boundary between two contigs. Such a window is reported under the contig in which it starts, and its stop position can therefore be larger than the length of that contig.
 
 Note that computing discov is not compatible with `--gene-mode` or `--report-minimal`.
+
+### Read identity peaks and discov interpretation
+
+Along with discov, anvi-profile-blitz reports the peak of the histogram of the percent identity of reads mapped to each contig or genome (`read_identity_peak`), and the fraction of reads near that peak (`fraction_of_reads_near_peak`). In genome mode (i.e., with `--collection-txt`), it also reports a `discov_interpretation`, which explains what the discov score and the peak together suggest about the sample, such as whether a population that is closely related to the genome is present. See discov-stats for how these values are computed and how to interpret them.
+
+You can set the minimum discov score for a genome to be considered present in a sample for the interpretation with `--discov-threshold` (default: 0.6):
+
+```
+anvi-profile-blitz bam-file \
+                   -c contigs-db \
+                   -C collection-txt \
+                   -o OUTPUT.txt \
+                   --discov-threshold 0.7
+```
+
+Computing the percent identity of reads requires reads with `MD` or `NM` tags (or CIGAR strings that use `=` and `X` instead of `M`), which most read aligners add by default. anvi-profile-blitz checks a sample of reads from each bam-file, and if too many of them lack this information, it will warn you and report NA for the read identity values of that sample. Just like discov, these values are not reported with `--gene-mode` or `--report-minimal`.
 
 ### Performance
 
@@ -18111,6 +18146,10 @@ This requires access to the auxiliary data file (`AUXILIARY-DATA.db`) in the sam
 
 Both files report the length of each sequence, the number of reads mapping to it (`num_reads`), the number of windows, the observed and expected proportion of covered windows, the normalized spread (_S_), the window depth evenness (_E_), the spread-evenness score (_C_), and the discov score (`discov`).
 
+They also report the peak of the histogram of the percent identity of reads mapped to each bin or contig (`read_identity_peak`) and the fraction of reads near that peak (`fraction_of_reads_near_peak`). `discov_bins.txt` additionally includes a `discov_interpretation` column, which explains what the discov score and the peak together suggest about each sample, such as whether a population that is closely related to the bin is present. These values are computed from the read identity histograms that anvi-profile stores in the auxiliary data file. If the auxiliary data file has no read identity histograms (e.g., because the reads in the BAM files lacked the necessary tags), the read identity values are NA, and anvi'o will warn you. See discov-stats for how these values are computed and how to interpret them.
+
+When read identity histograms are available, the HTML output of anvi-summarize also includes a 'Read identity' column in the bins table. Its buttons open a window with a plot of the smoothed read identity histogram of the bin in each sample, along with a short explanation of the discov interpretation for that sample.
+
 You can adjust how discov is computed using the following parameters. When neither `--window-length` nor `--window-length-as-percentage` is specified, anvi'o applies context-sensitive defaults: a fixed 10,000 bp window for bins, and a percentage-based window (1% of contig length, minimum 300 bp, maximum 10,000 bp) for individual contigs. If you specify window length parameters, they apply to both bins and contigs.
 
 **Window sizing**
@@ -18130,6 +18169,10 @@ The final score is discov = min(1, C + D^2), where D is detection.
 **Sequences with few mapped reads**
 
 * `--discov-min-reads INT` — minimum number of reads mapping to a bin or contig for S and E to be computed. Below this threshold, normalized S and E are set to 0, so discov = D^2 (default: 20). This default was set using genome-level scores, and may be too high for contig-level scores (see discov-stats)
+
+**Interpreting discov**
+
+* `--discov-threshold FLOAT` — minimum discov score for a bin to be considered present in a sample, which is used for the `discov_interpretation` column and in the HTML output (default: 0.6)
 
 **Note:** Discov values computed by anvi-summarize and anvi-profile-blitz on the same data should be identical, with one exception: the auxiliary data file caps per-nucleotide coverage at 65,535X, so the values can differ slightly for sequences with extremely high coverage. See discov-stats for details.
 
@@ -18522,21 +18565,29 @@ These files can also contain distribution of coverage (discov) scores and relate
 * `spread_evenness_score`: The geometric or linear combination of _S_ and _E_ (_C_).
 * `discov`: The overall distribution of coverage score for the contig (or genome), computed as min(1, _C_ + detection^2).
 
+Along with discov, these files report the peak of the histogram of the percent identity of reads mapped to each contig (or genome), and in genome mode, an interpretation of what the discov score and this peak suggest about the sample. You can find details about these in discov-stats as well:
+
+* `read_identity_peak`: The percent identity at the peak of the smoothed histogram of read percent identities (reported as the midpoint of the peak bin, or 100.0 for reads with 100% identity).
+* `fraction_of_reads_near_peak`: The fraction of all mapped reads that are in the peak bin or the bins right next to it.
+* `discov_interpretation` (genome-level stats only): Whether a population with similarity to the genome is present in the sample (based on `--discov-threshold`) and, if so, how closely related to the genome it likely is (based on the peak).
+
+The read identity values are NA if the reads in a bam-file lack the information that is needed to compute their percent identity (typically, the `MD` tag), or if no reads map to the sequence.
+
 #### Contig mode, default output
 
-19-column TAB delimited file, where each row represents a single contig x sample pair (so the values in the first column are not unique):
+21-column TAB delimited file, where each row represents a single contig x sample pair (so the values in the first column are not unique):
 
-|**`contig`**|**`sample`**|**`length`**|**`gc_content`**|**`num_mapped_reads`**|**`detection`**|**`mean_cov`**|**`q2q3_cov`**|**`median_cov`**|**`min_cov`**|**`max_cov`**|**`std_cov`**|**`num_windows`**|**`actual_prop_windows_covered`**|**`expected_prop_windows_covered`**|**`normalized_spread`**|**`window_depth_evenness`**|**`spread_evenness_score`**|**`discov`**|
-|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
-|contig_878|SAMPLE-01|27538|0.608|11877|0.9995|63.61|65.2|65.0|0|107|15.21|92|1.0|1.0|1.0|0.8684|0.9319|1.0|
-|contig_6515|SAMPLE-01|12315|0.446|7669|0.9985|91.51|92.5|92.0|0|195|23.98|41|1.0|1.0|1.0|0.8321|0.9122|1.0|
-|contig_1720|SAMPLE-01|16856|0.312|4237|0.9993|37.85|38.25|38.0|0|56|7.961|57|1.0|1.0|1.0|0.8481|0.9209|1.0|
-|contig_878|SAMPLE-02|27538|0.608|1594|0.9999|9.262|9.161|9.0|0|21|3.42|92|1.0|1.0|1.0|0.7851|0.8861|1.0|
-|contig_6515|SAMPLE-02|12315|0.446|2562|0.9918|33.05|33.47|33.0|0|56|8.503|41|1.0|1.0|1.0|0.8324|0.9124|1.0|
-|contig_1720|SAMPLE-02|16856|0.312|926|0.9986|8.93|8.751|9.0|0|19|3.306|57|1.0|1.0|1.0|0.7848|0.8859|1.0|
-|contig_878|SAMPLE-03|27538|0.608|6395|1.0|37.32|37.21|37.0|0|75|11.46|92|1.0|1.0|1.0|0.8119|0.901|1.0|
-|contig_6515|SAMPLE-03|12315|0.446|300|0.9276|3.953|3.682|4.0|0|15|2.644|41|1.0|1.0|1.0|0.6796|0.8244|1.0|
-|contig_1720|SAMPLE-03|16856|0.312|18175|1.0|178.1|178.1|178.0|1|269|29.13|57|1.0|1.0|1.0|0.8659|0.9305|1.0|
+|**`contig`**|**`sample`**|**`length`**|**`gc_content`**|**`num_mapped_reads`**|**`detection`**|**`mean_cov`**|**`q2q3_cov`**|**`median_cov`**|**`min_cov`**|**`max_cov`**|**`std_cov`**|**`num_windows`**|**`actual_prop_windows_covered`**|**`expected_prop_windows_covered`**|**`normalized_spread`**|**`window_depth_evenness`**|**`spread_evenness_score`**|**`discov`**|**`read_identity_peak`**|**`fraction_of_reads_near_peak`**|
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+|contig_878|SAMPLE-01|27538|0.608|11877|0.9995|63.61|65.2|65.0|0|107|15.21|92|1.0|1.0|1.0|0.8684|0.9319|1.0|100.0|0.8186|
+|contig_6515|SAMPLE-01|12315|0.446|7669|0.9985|91.51|92.5|92.0|0|195|23.98|41|1.0|1.0|1.0|0.8321|0.9122|1.0|100.0|0.7967|
+|contig_1720|SAMPLE-01|16856|0.312|4237|0.9993|37.85|38.25|38.0|0|56|7.961|57|1.0|1.0|1.0|0.8481|0.9209|1.0|100.0|0.7635|
+|contig_878|SAMPLE-02|27538|0.608|1594|0.9999|9.262|9.161|9.0|0|21|3.42|92|1.0|1.0|1.0|0.7851|0.8861|1.0|100.0|0.5483|
+|contig_6515|SAMPLE-02|12315|0.446|2562|0.9918|33.05|33.47|33.0|0|56|8.503|41|1.0|1.0|1.0|0.8324|0.9124|1.0|100.0|0.8173|
+|contig_1720|SAMPLE-02|16856|0.312|926|0.9986|8.93|8.751|9.0|0|19|3.306|57|1.0|1.0|1.0|0.7848|0.8859|1.0|100.0|0.6879|
+|contig_878|SAMPLE-03|27538|0.608|6395|1.0|37.32|37.21|37.0|0|75|11.46|92|1.0|1.0|1.0|0.8119|0.901|1.0|100.0|0.4042|
+|contig_6515|SAMPLE-03|12315|0.446|300|0.9276|3.953|3.682|4.0|0|15|2.644|41|1.0|1.0|1.0|0.6796|0.8244|1.0|100.0|0.4267|
+|contig_1720|SAMPLE-03|16856|0.312|18175|1.0|178.1|178.1|178.0|1|269|29.13|57|1.0|1.0|1.0|0.8659|0.9305|1.0|100.0|0.5802|
 
 #### Contig mode, minimal output:
 
@@ -18556,19 +18607,19 @@ These files can also contain distribution of coverage (discov) scores and relate
 
 #### Genome mode, default output
 
-19-column TAB delimited file, where each row represents a single bin/genome x sample pair:
+22-column TAB delimited file, where each row represents a single bin/genome x sample pair:
 
-|**`bin`**|**`sample`**|**`length`**|**`gc_content`**|**`num_mapped_reads`**|**`detection`**|**`mean_cov`**|**`q2q3_cov`**|**`median_cov`**|**`min_cov`**|**`max_cov`**|**`std_cov`**|**`num_windows`**|**`actual_prop_windows_covered`**|**`expected_prop_windows_covered`**|**`normalized_spread`**|**`window_depth_evenness`**|**`spread_evenness_score`**|**`discov`**|
-|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
-|Bin_1|SAMPLE-01|27538|0.608|11877|0.9995|63.61|65.2|65.0|0|107|15.21|3|1.0|1.0|1.0|0.9701|0.9849|1.0|
-|Bin_2|SAMPLE-01|16856|0.312|4237|0.9993|37.85|38.25|38.0|0|56|7.961|2|1.0|1.0|1.0|0.0|0.0|0.9987|
-|Bin_3|SAMPLE-01|12315|0.446|7669|0.9985|91.51|92.5|92.0|0|195|23.98|2|1.0|1.0|1.0|0.0|0.0|0.9971|
-|Bin_1|SAMPLE-02|27538|0.608|1594|0.9999|9.262|9.161|9.0|0|21|3.42|3|1.0|1.0|1.0|0.9281|0.9634|1.0|
-|Bin_2|SAMPLE-02|16856|0.312|926|0.9986|8.93|8.751|9.0|0|19|3.306|2|1.0|1.0|1.0|0.0|0.0|0.9973|
-|Bin_3|SAMPLE-02|12315|0.446|2562|0.9918|33.05|33.47|33.0|0|56|8.503|2|1.0|1.0|1.0|0.0|0.0|0.9837|
-|Bin_1|SAMPLE-03|27538|0.608|6395|1.0|37.32|37.21|37.0|0|75|11.46|3|1.0|1.0|1.0|0.9435|0.9713|1.0|
-|Bin_2|SAMPLE-03|16856|0.312|18175|1.0|178.1|178.1|178.0|1|269|29.13|2|1.0|1.0|1.0|0.0|0.0|1.0|
-|Bin_3|SAMPLE-03|12315|0.446|300|0.9276|3.953|3.682|4.0|0|15|2.644|2|1.0|1.0|1.0|0.0|0.0|0.8605|
+|**`bin`**|**`sample`**|**`length`**|**`gc_content`**|**`num_mapped_reads`**|**`detection`**|**`mean_cov`**|**`q2q3_cov`**|**`median_cov`**|**`min_cov`**|**`max_cov`**|**`std_cov`**|**`num_windows`**|**`actual_prop_windows_covered`**|**`expected_prop_windows_covered`**|**`normalized_spread`**|**`window_depth_evenness`**|**`spread_evenness_score`**|**`discov`**|**`read_identity_peak`**|**`fraction_of_reads_near_peak`**|**`discov_interpretation`**|
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+|Bin_1|SAMPLE-01|27538|0.608|11877|0.9995|63.61|65.2|65.0|0|107|15.21|3|1.0|1.0|1.0|0.9701|0.9849|1.0|100.0|0.8186|a highly similar population (likely >= 99% ANI) is present|
+|Bin_2|SAMPLE-01|16856|0.312|4237|0.9993|37.85|38.25|38.0|0|56|7.961|2|1.0|1.0|1.0|0.0|0.0|0.9987|100.0|0.7635|a highly similar population (likely >= 99% ANI) is present|
+|Bin_3|SAMPLE-01|12315|0.446|7669|0.9985|91.51|92.5|92.0|0|195|23.98|2|1.0|1.0|1.0|0.0|0.0|0.9971|100.0|0.7967|a highly similar population (likely >= 99% ANI) is present|
+|Bin_1|SAMPLE-02|27538|0.608|1594|0.9999|9.262|9.161|9.0|0|21|3.42|3|1.0|1.0|1.0|0.9281|0.9634|1.0|100.0|0.5483|a highly similar population (likely >= 99% ANI) is present|
+|Bin_2|SAMPLE-02|16856|0.312|926|0.9986|8.93|8.751|9.0|0|19|3.306|2|1.0|1.0|1.0|0.0|0.0|0.9973|100.0|0.6879|a highly similar population (likely >= 99% ANI) is present|
+|Bin_3|SAMPLE-02|12315|0.446|2562|0.9918|33.05|33.47|33.0|0|56|8.503|2|1.0|1.0|1.0|0.0|0.0|0.9837|100.0|0.8173|a highly similar population (likely >= 99% ANI) is present|
+|Bin_1|SAMPLE-03|27538|0.608|6395|1.0|37.32|37.21|37.0|0|75|11.46|3|1.0|1.0|1.0|0.9435|0.9713|1.0|100.0|0.4042|a closely-related population (likely >= 95% ANI) is present|
+|Bin_2|SAMPLE-03|16856|0.312|18175|1.0|178.1|178.1|178.0|1|269|29.13|2|1.0|1.0|1.0|0.0|0.0|1.0|100.0|0.5802|a highly similar population (likely >= 99% ANI) is present|
+|Bin_3|SAMPLE-03|12315|0.446|300|0.9276|3.953|3.682|4.0|0|15|2.644|2|1.0|1.0|1.0|0.0|0.0|0.8605|100.0|0.4267|a closely-related population (likely >= 95% ANI) is present|
 
 #### Genome mode, minimal output
 
@@ -18703,6 +18754,8 @@ cd TEST
 ```
 
 and run anvi-profile-blitz in corresponding modes.
+
+**Note:** The BAM files in the mini test lack `MD` tags, so with them, the read identity columns will be NA. The values in the examples above come from the same BAM files after adding `MD` tags with `samtools calmd`.
 
 ## bams-and-profiles-txt (artifact)
 
@@ -19763,7 +19816,7 @@ Here you'll find a description on how discov is computed. You can modify several
 
 #### Programs that produce these stats
 
-anvi-profile-blitz computes discov scores as part of its default output (but not with `--report-minimal` or `--gene-mode`). anvi-summarize computes discov scores for each bin and each contig within each bin when the `--report-discov` flag is provided.
+anvi-profile-blitz computes discov scores as part of its default output (but not with `--report-minimal` or `--gene-mode`). anvi-summarize computes discov scores for each bin and each contig within each bin when the `--report-discov` flag is provided. Both programs also report the peak of the histogram of read percent identities alongside discov, and an interpretation of what they suggest for genomes (see [below](#read-identity-peaks-and-the-interpretation-of-discov)).
 
 #### Input data
 
@@ -19862,11 +19915,65 @@ You can use discov to decide if a given sequence is present or absent in a metag
 
 To help you get an intuition on how to set the threshold, you can take a look at the distribution of discov scores in our test dataset. We manually-validated present or absent genomes across metagenomes that were randomly subsampled, and computed discov for each genome in each subsample using default parameters, or when changing the S-E formula to linear. Below, each dot represents one genome in one subsample (there are 25 total metagenomes each with 20 subsamples keeping 0.1% to 100% of reads, and each metagenome has ~5 present and ~5 absent genomes associated wth it). The dashed line indicates the discov threshold with the best precision and recall (highest F1 score) in each case.
 
-![Discov Distributions](images/discov_violin_plots.png)
+![Discov Distributions](images/discov-violin-plots.png)
 
-Some rough guidelines from this data: discov thresholds for determining presence should always be set above 0.5. With all default parameters, a threshold around 0.6 is good for avoiding most false positives. The linear formula is more forgiving/ambiguous for mid-range spread and evenness values, and therefore the threshold should generally be set higher when using the linear version than when using the geometric formula. Note that these recommendations apply to genome-level metrics and specifically when using the default fixed window length of 10,000 bp; we haven't tested contig-level metrics comprehensively enough to suggest thresholds for those yet.
+Some rough guidelines from this data: discov thresholds for determining presence should always be set above 0.5. With all default parameters, a threshold around 0.6 is good for avoiding most false positives. The linear formula is more forgiving/ambiguous for mid-range spread and evenness values, and therefore the threshold should generally be set higher when using the linear version than when using the geometric formula. Note that these recommendations apply to __genome-level metrics__ and specifically when using the default fixed window length of 10,000 bp; we haven't tested contig-level metrics comprehensively enough to suggest thresholds for those yet.
 
 **Warning:** Since the window lengths and alpha values used to compute discov can affect the range of discov scores you will get, it is worthwhile to run some tests with known present/absent genomes to help set a classification threshold that will work for the parameters / window sizing strategy you want to use.
+
+Once you have decided on a presence-absence threshold, you can set it with the `--discov-threshold` parameter so that it can be used to adjust the interpretation of discov, as described in the next section.
+
+### Read identity peaks and the interpretation of discov
+
+Discov scores can tell you whether a population with similarity to a given genome is in a sample, but not how closely related that population is to the genome. The percent identity of reads mapped to the genome can help with that. So when it is possible to compute the percent identity of reads, both anvi-profile-blitz and anvi-summarize report the peak of the histogram of read percent identities next to discov, and for genomes (bins), they also report an interpretation of what the discov score and this peak together suggest about the sample.
+
+#### Where the read identities come from
+
+anvi-profile-blitz computes the percent identity of each read directly from a bam-file, and anvi-summarize uses the read identity histograms that anvi-profile stores in the auxiliary database. In both cases, the percent identity of a read is the percentage of its aligned positions where the read base matches the reference base, or NA if the information required to compute this is missing from the BAM file. For more information on how read percent identities are computed, please see anvi-profile.
+
+For a given genome/bin, the read identity histograms of all splits in the bin (or contigs, depending on how the bin is defined) are combined into one histogram before finding the peak.
+
+#### Smoothing the read identity histogram
+
+Short reads can only have a few distinct percent identities (for instance, a 150 bp read with one mismatch has 99.33% identity, and there is no possible value between that and 100%). As a result, when short reads are mapped to a reference some percent identity bins are systematically empty, and the raw histogram looks like a comb. To even this out, anvi'o smooths the histogram with a Gaussian kernel (with a standard deviation of 1 bin, and weights renormalized at the edges of the histogram) before finding its peak. The same smoothing is done on (per-split) read identity histograms in the inspect page of anvi-interactive, as well as those shown in the HTML output of anvi-summarize, so the peaks you see there match the ones reported in the output files.
+
+#### The peak, and the fraction of reads near it
+
+The peak of the read identity histogram is __the bin with the highest smoothed value__. Some histograms have a plateau of nearly equal bins rather than a single clear maximum, and with such histograms, which bin happens to be slightly higher than the others post-smoothing is a matter of chance, so very similar histograms could get very different reported peaks. To avoid this, all bins with a smoothed value within 1% of the highest one are considered tied, and the one with the highest percent identity among them is reported as the peak. In other words, this means that when the highest point of the read identity distribution is flat, the reported peak will not be the true midpoint of the highest point but rather slightly higher.
+
+These two values are reported:
+
+* `read_identity_peak`: the midpoint of the peak bin (e.g., 97.25 for the bin [97, 97.5)), or 100.0 if the peak is the final bin.
+* `fraction_of_reads_near_peak`: the fraction of all reads (including those below 80% identity) that are in the peak bin or in the bins right next to it, counted before smoothing. This value gives you an idea of the sharpness of the peak. Since the smoothed peak can land on a systematically empty bin, counting only the reads in the peak bin could give a fraction of 0, which is why the neighboring bins are included.
+
+**Note:** When the peak is 100.0, there is only one neighboring bin ([99.5, 100)), so the fraction is computed from two bins instead of three. In addition, with typical short-read lengths, this neighboring bin is one of the systematically empty bins. Thus, fractions for peaks at 100.0 are typically lower than they would be for a peak elsewhere in the histogram, and they are not directly comparable to fractions for other peaks.
+
+Both values are NA if the read identities are not available, or if none of the reads are in the bins of the histogram (e.g., if no reads map to the sequence).
+
+#### Interpreting discov with the read identity peak
+
+In our tests with synthetic metagenomes that included genomes with varying levels of average nucleotide identity (ANI) to a reference genome, discov was high whenever a metagenome included a genome with an ANI of about 81% or higher to the reference, and for these genomes, the peak of the read identity histogram increased linearly with ANI. Below about 80% ANI, the reads that map to the reference either have percent identities that look random, or they all have very high percent identities (97-100%), because the only reads that can map are those that come from genomic regions that are shared between the reference and the population in the metagenome. So the **read identity peak is only informative when discov indicates that the genome is present**.
+
+Here is a figure showcasing these observations in synthetic metagenomes mapped to a Undatipelagibacter sp. HIMB1526 genome:
+![Relationship between discov, peak read identity, and maximum ANI to a mapping reference genome](images/discov-readpeak-ANI-scatterplots.png)
+
+Based on these observations, the `discov_interpretation` column reports the first of these that applies:
+
+|Condition|`discov_interpretation`|
+|:--|:--|
+|discov < `--discov-threshold`|no environmental population with similarity to the reference|
+|the read identity values are NA|a population with similarity to the reference is present (read identities are not available to tell how closely related it is)|
+|`read_identity_peak` is 100.0 and `fraction_of_reads_near_peak` > 0.5|a highly similar population (likely >= 99% ANI) is present|
+|`read_identity_peak` > 97|a closely-related population (likely >= 95% ANI) is present|
+|`read_identity_peak` > 93|a somewhat closely-related population (likely >= 90% ANI) is present|
+|`read_identity_peak` > 87|a distantly-related population (likely >= 80% ANI) is present|
+|otherwise|a distantly-related population is present|
+
+The `--discov-threshold` parameter sets the minimum discov score for a genome to be considered present (default: 0.6, which is in line with the guidelines in the previous section). The interpretation is based on the values as they are reported in the output file.
+
+In addition, when anvi-summarize reports discov and read identity histograms are available, the HTML output includes a plot of the smoothed read identity histogram of each bin in each sample, along with a short explanation of its discov interpretation (click on the 'Histograms' button in the 'Read identity' column of the bins table to see them).
+
+**Warning:** These rules are based on tests with genomes, so the interpretation is only reported for genomes and bins, not for individual contigs. The ANI ranges are rough guidelines rather than estimates, and they are only as reliable as the discov score and the histogram they are based on. If only a few reads map to a genome, its histogram (and therefore its peak) can be noisy, so please keep an eye on the number of mapped reads, which is reported in the same output files.
 
 ### More resources
 
@@ -24199,6 +24306,39 @@ Note also that each alignment in the BAM file is counted, so (for paired-end dat
 A read can span the boundary between two (or more) splits of a contig. To avoid counting such reads more than once, each read is assigned to exactly one split, so that the read counts of all splits of a contig add up to the read count of the contig. A read is assigned to the split that contains most of its aligned bases, that is, the bases in the aligned blocks of the read (the same ones that contribute to coverage, so soft-clipped bases, insertions, and deletions are not considered). If two splits contain the same number of aligned bases, the read is assigned to the earlier one. Reads that do not cross a split boundary (the vast majority) are simply assigned to the split in which they start. See `Coverage.get_split_index_for_read()` in `anvio/bamops.py` for the implementation.
 
 As a result of this assignment, a split can have nonzero coverage but zero reads assigned to it, if every read that covers it has most of its aligned bases in neighboring splits. This can happen, for example, with long reads that span multiple splits. These are the splits that are listed in the `zero_read_splits` table.
+
+#### Read identity histograms
+
+The auxiliary data file (`AUXILIARY-DATA.db`) that accompanies a profile database stores both per-split, per-sample coverage arrays and a per-split, per-sample histogram of the percent identity of reads aligned to the reference. The latter are computed during anvi-profile and stored in the auxiliary database's `split_identity_histograms` table:
+
+* `split_name` and `sample_name`: the split and the sample the histogram describes
+* `num_below_min`: the number of reads with a percent identity below the first bin
+* `histogram`: the number of reads in each bin, as a gzip-compressed numpy array of `uint32` values. When no reads map (or pass the fetch filters, if applicable), then this cell contains an integer (the number of bins) rather than a compressed histogram of all zeros.
+
+Use `AuxiliaryDataForSplitCoverages.get_identity_histograms(split_name)` in `anvio/auxiliarydataops.py` to read them, which returns `{sample_name: (num_below_min, histogram)}` and takes care of the decompression.
+
+**Histogram Bins**
+
+The bins are defined by `bamops.ReadIdentityBins`. With the default parameters (`READ_IDENTITY_HISTOGRAM_MIN` and `READ_IDENTITY_HISTOGRAM_BIN_WIDTH` in `anvio/constants.py`), there are 41 bins: [80, 80.5), [80.5, 81), ..., [99.5, 100), and [100, 100.5), which only holds reads with 100% identity. The parameters used for the histograms in an auxiliary data file are stored in its self table (`identity_histogram_min`, `identity_histogram_bin_width`, and `identity_histogram_num_bins`). Code that reads the histograms should get the bin parameters from the self table with `get_identity_histogram_bins()` rather than from the constants, which may change in the future.
+
+**Percent identity**
+
+The percent identity of a read is calculated by `bamops.get_read_identity_counts()` as the percentage of its aligned positions (CIGAR operations `M`, `=`, and `X`) where the read base matches the reference base. This is recorded as `identity_definition = gap_excluded` in the self table. The number of mismatches comes from the `=`/`X` operations if the CIGAR string uses them instead of `M`, otherwise from the `MD` tag, otherwise from the `NM` tag minus the number of inserted and deleted bases. When the `MD` tag lists an ambiguous reference base that is identical to the read base (e.g., `N` vs `N`), it is counted as a match. Reads for which none of these sources are available (or whose tags are inconsistent with their CIGAR string) have no percent identity, and are not counted in the histograms.
+
+**Which reads are counted**
+
+The histograms include the same reads as the number of reads tables described above, and reads are assigned to splits the same way. So for each sample, the sum of all histograms and `num_below_min` values is the `total_reads_kept` of the sample, minus any reads without a percent identity (which should be rare, since BAM files that lack the necessary tags do not get histograms at all; see below).
+
+**When are they stored**
+
+To compute percent identities, anvi'o needs reads that carry the right information in the BAM file. Thus, before profiling, anvi-profile will sample 10,000 reads from a given bam-file to perform a sanity check. If at least 99% of them carry the information needed for these calculations, it will calculate the identity histograms. Otherwise anvi'o will skip these calculations, and you will get a warning.
+
+The self table key `identity_histograms_stored` tells you whether the table contains data. It is `False` (0) for profiles that don't pass the aforementioned sanity check, as well as for blank profiles and for auxiliary data files migrated from version 2.
+
+anvi-merge merges the histograms of single profiles only if all of them have histograms (if only some of them do, it warns the user and merges the profiles without histograms), and it refuses to merge profiles whose histograms were built with different bins. anvi-split copies the histograms of the splits in each bin.
+
+**Caveats**
+- Only auxiliary databases v3 and above will include the read percent identity histograms
 
 ## profile-summary (artifact)
 

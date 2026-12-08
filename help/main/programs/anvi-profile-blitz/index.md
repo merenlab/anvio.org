@@ -207,6 +207,22 @@ In genome mode, the contigs of a bin are concatenated before being divided into 
 
 Note that computing discov is not compatible with `--gene-mode` or `--report-minimal`.
 
+## Read identity peaks and discov interpretation
+
+Along with discov, <span class="artifact-p">[anvi-profile-blitz](/help/main/programs/anvi-profile-blitz)</span> reports the peak of the histogram of the percent identity of reads mapped to each contig or genome (`read_identity_peak`), and the fraction of reads near that peak (`fraction_of_reads_near_peak`). In genome mode (i.e., with `--collection-txt`), it also reports a `discov_interpretation`, which explains what the discov score and the peak together suggest about the sample, such as whether a population that is closely related to the genome is present. See <span class="artifact-n">[discov-stats](/help/main/artifacts/discov-stats)</span> for how these values are computed and how to interpret them.
+
+You can set the minimum discov score for a genome to be considered present in a sample for the interpretation with `--discov-threshold` (default: 0.6):
+
+<div class="codeblock" markdown="1">
+anvi&#45;profile&#45;blitz <span class="artifact&#45;n">[bam&#45;file](/help/main/artifacts/bam&#45;file)</span> \
+                   &#45;c <span class="artifact&#45;n">[contigs&#45;db](/help/main/artifacts/contigs&#45;db)</span> \
+                   &#45;C <span class="artifact&#45;n">[collection&#45;txt](/help/main/artifacts/collection&#45;txt)</span> \
+                   &#45;o OUTPUT.txt \
+                   &#45;&#45;discov&#45;threshold 0.7
+</div>
+
+Computing the percent identity of reads requires reads with `MD` or `NM` tags (or CIGAR strings that use `=` and `X` instead of `M`), which most read aligners add by default. <span class="artifact-p">[anvi-profile-blitz](/help/main/programs/anvi-profile-blitz)</span> checks a sample of reads from each <span class="artifact-n">[bam-file](/help/main/artifacts/bam-file)</span>, and if too many of them lack this information, it will warn you and report NA for the read identity values of that sample. Just like discov, these values are not reported with `--gene-mode` or `--report-minimal`.
+
 ## Performance
 
 The memory use will be correlated linaerly with the size of the <span class="artifact-n">[contigs-db](/help/main/artifacts/contigs-db)</span>, but once everything is loaded, the memory usage will not increase substantially over time.
@@ -232,7 +248,7 @@ The code that generates this web page ensures that this information is the lates
 ### Command line usage
 
 {% raw %}
-<div class="program-parameters-usage">anvi-profile-blitz [-h] -c CONTIGS_DB [--gene-mode] [--gene-caller GENE-CALLER] [--gene-caller-ids GENE_CALLER_IDS] [--genes-of-interest FILE] [-C COLLECTION_TXT] -o FILE_PATH [--report-minimal] [--gen-window-level-output] [--window-length INTEGER] [--window-length-as-percentage INTEGER] [--min-window-length INTEGER] [--max-window-length INTEGER] [--alpha FLOAT] [--discov-formula STRING] [--discov-min-reads INTEGER] BAM_FILE(S) [BAM_FILE(S) ...]</div>
+<div class="program-parameters-usage">anvi-profile-blitz [-h] -c CONTIGS_DB [--gene-mode] [--gene-caller GENE-CALLER] [--gene-caller-ids GENE_CALLER_IDS] [--genes-of-interest FILE] [-C COLLECTION_TXT] -o FILE_PATH [--report-minimal] [--gen-window-level-output] [--window-length INTEGER] [--window-length-as-percentage INTEGER] [--min-window-length INTEGER] [--max-window-length INTEGER] [--alpha FLOAT] [--discov-formula STRING] [--discov-min-reads INTEGER] [--discov-threshold FLOAT] BAM_FILE(S) [BAM_FILE(S) ...]</div>
 {% endraw %}
 
 ### Parameters and their descriptions
@@ -301,6 +317,8 @@ The code that generates this web page ensures that this information is the lates
 <dd class="parameter-details"><span class="parameter-help">Which formula to use when combining S and E into the spread-evenness score (C) that underlies the discov score. Options are &#x27;linear&#x27; (C = αS + (1-α)E) and &#x27;geometric&#x27; (C = S^α * E^(1-α)). The default is &#x27;geometric&#x27;.</span> <span class="parameter-default"><span class="parameter-label">Default:</span> <code class="parameter-default-value">geometric</code></span></dd>
 <dt class="parameter" id="parameter-discov_min_reads"><code class="parameter-flags">--discov-min-reads</code> <code class="parameter-metavar">INTEGER</code></dt>
 <dd class="parameter-details"><span class="parameter-help">The minimum number of reads that must map to a sequence for anvi&#x27;o to compute the normalized spread (S) and evenness (E) components of discov. With very few reads, there is not enough information to estimate either of them reliably (for instance, a handful of reads landing randomly in separate windows can look perfectly spread and even). For sequences with fewer mapped reads than this value, S and E are set to 0, so discov collapses to detection squared. Set this to 0 to always compute S and E. The default is &#x27;20&#x27;.</span> <span class="parameter-default"><span class="parameter-label">Default:</span> <code class="parameter-default-value">20</code></span></dd>
+<dt class="parameter" id="parameter-discov_threshold"><code class="parameter-flags">--discov-threshold</code> <code class="parameter-metavar">FLOAT</code></dt>
+<dd class="parameter-details"><span class="parameter-help">The minimum discov score for a genome (or bin) to be considered present in a sample. Anvi&#x27;o uses discov, together with the peak of the read identity histogram, to interpret what is in a sample (e.g., whether a population that is closely related to the reference is present). This interpretation is only reported for genomes and bins, not individual contigs. The threshold should be a value in the range [0,1]. The default is &#x27;0.6&#x27;.</span> <span class="parameter-default"><span class="parameter-label">Default:</span> <code class="parameter-default-value">0.6</code></span></dd>
 </dl>
 </section>
 </div>
