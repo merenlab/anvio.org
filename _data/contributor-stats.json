@@ -22,7 +22,7 @@
         "latest_commit_date": "25 November 2026"
     },
     "FlorianTrigodet": {
-        "total_commits": 579,
+        "total_commits": 580,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -36,12 +36,12 @@
             "2023": 36,
             "2024": 24,
             "2025": 131,
-            "2026": 362
+            "2026": 363
         },
         "top_file": "anvio/workflows/metagenomics/__init__.py",
-        "latest_commit_message": "actually validate an existing external-genomes file in workflows",
-        "latest_commit_hash": "6e3ad3173fcbd5c25cc9239768415deb2023a6a1",
-        "latest_commit_date": "25 November 2026"
+        "latest_commit_message": "update Florian + Iva email",
+        "latest_commit_hash": "6f28d4b9c2f395dec0aed148aac6a9e0d222ba68",
+        "latest_commit_date": "08 December 2026"
     },
     "watsonar": {
         "total_commits": 10,
