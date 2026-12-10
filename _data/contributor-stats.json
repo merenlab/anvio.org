@@ -110,7 +110,7 @@
         "latest_commit_date": "31 July 2025"
     },
     "ivagljiva": {
-        "total_commits": 2751,
+        "total_commits": 2754,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -124,12 +124,12 @@
             "2023": 174,
             "2024": 221,
             "2025": 315,
-            "2026": 236
+            "2026": 239
         },
         "top_file": "anvio/kegg.py",
-        "latest_commit_message": "smoother histograms in anvi-summarize output (matches inspect page via a python port of the d3 lineMonotone function)",
-        "latest_commit_hash": "0e91aaffe269a5f151c0286f174dc534ba47eaa4",
-        "latest_commit_date": "07 December 2026"
+        "latest_commit_message": "fix KeyError when unregistering worker processes",
+        "latest_commit_hash": "b51e9292f290d7173862b416f312ab04cbaa0e59",
+        "latest_commit_date": "09 December 2026"
     },
     "moritzbuck": {
         "total_commits": 3,
