@@ -1,6 +1,6 @@
 {
     "meren": {
-        "total_commits": 8321,
+        "total_commits": 8322,
         "commits_per_year": {
             "2014": 309,
             "2015": 1064,
@@ -14,12 +14,12 @@
             "2023": 227,
             "2024": 238,
             "2025": 526,
-            "2026": 599
+            "2026": 600
         },
         "top_file": "anvio/dbops.py",
-        "latest_commit_message": "fix icon classes so they are correct",
-        "latest_commit_hash": "c324df4e888fc638191ab2bcdfd3fef25505cfc5",
-        "latest_commit_date": "25 November 2026"
+        "latest_commit_message": "updates",
+        "latest_commit_hash": "4ab240c1f38bb8013af75981bd16b130191dbe21",
+        "latest_commit_date": "10 December 2026"
     },
     "FlorianTrigodet": {
         "total_commits": 580,
