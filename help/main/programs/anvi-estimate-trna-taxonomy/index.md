@@ -219,7 +219,7 @@ The code that generates this web page ensures that this information is the lates
 ### Command line usage
 
 {% raw %}
-<div class="program-parameters-usage">anvi-estimate-trna-taxonomy [-h] [-c CONTIGS_DB] [-m] [-p PROFILE_DB] [-C COLLECTION_NAME] [-M FILE_PATH] [--dna-sequence DNA SEQ] [--max-num-target-sequences NUMBER] [-o FILE_PATH] [--per-anticodon-output-file FILE_PATH] [-O FILENAME_PREFIX] [--taxonomic-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [--matrix-format] [--raw-output] [--tree-output] [--tree-output-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [-T NUM_THREADS] [-S ANTICODON] [--report-anticodon-frequencies FILE_PATH] [--just-do-it] [--simplify-taxonomy-information] [--compute-anticodon-coverages] [--update-profile-db-with-taxonomy] [-r PATH]</div>
+<div class="program-parameters-usage">anvi-estimate-trna-taxonomy [-h] [-c CONTIGS_DB] [-m] [-p PROFILE_DB] [-C COLLECTION_NAME] [-M FILE_PATH] [--dna-sequence DNA SEQ] [--max-num-target-sequences NUMBER] [-o FILE_PATH] [--per-anticodon-output-file FILE_PATH] [-O FILENAME_PREFIX] [--taxonomic-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [--matrix-format] [--raw-output] [--tree-output] [--tree-output-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [-T NUM_THREADS] [-S ANTICODON] [--report-anticodon-frequencies FILE_PATH] [--just-do-it] [--simplify-taxonomy-information] [--compute-anticodon-coverages] [--update-profile-db-with-taxonomy] [--trna-taxonomy-data-dir PATH]</div>
 {% endraw %}
 
 ### Parameters and their descriptions
@@ -313,8 +313,8 @@ The code that generates this web page ensures that this information is the lates
 <section class="parameter-group parameter-group-boring">
 <header class="parameter-group-header"><span class="parameter-group-title">BORING</span> <span class="parameter-group-description">Options that you will likely never need.</span></header>
 <dl class="parameter-list">
-<dt class="parameter" id="parameter-taxonomy_database"><code class="parameter-flags">-r, --taxonomy-database</code> <code class="parameter-metavar">PATH</code></dt>
-<dd class="parameter-details"><span class="parameter-help">Path to the directory that contains the BLAST databases for single-copy core genes. You will almost never need to use this parameter unless you are trying something very fancy. But when you do, you can tell anvi&#x27;o where to look for database files through this parameter.</span></dd>
+<dt class="parameter" id="parameter-trna_taxonomy_data_dir"><code class="parameter-flags">--trna-taxonomy-data-dir</code> <code class="parameter-metavar">PATH</code></dt>
+<dd class="parameter-details"><span class="parameter-help">The directory for tRNA taxonomy data to be stored (or read from, depending on the context). If you leave it as is without specifying anything, anvi&#x27;o will set up everything in (or try to read things from) a pre-defined default directory. The advantage of using the default directory at the time of set up is that every user of anvi&#x27;o on a computer system will be using a single data directory, but then you may need to run the setup program with superuser privileges. If you don&#x27;t have superuser privileges, then you can use this parameter to tell anvi&#x27;o the location you wish to use to setup your databases. If you are using a program (such as `anvi-run-trna-taxonomy` or `anvi-estimate-trna-taxonomy`) you will have to use this parameter to tell those programs where your data are.</span></dd>
 </dl>
 </section>
 </div>

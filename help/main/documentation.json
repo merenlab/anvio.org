@@ -48,7 +48,7 @@
         "2"
       ]
     ],
-    "date": "12 Dec 26 04:07:54",
+    "date": "13 Dec 26 04:07:49",
     "base_url": "/help/main",
     "version_short_identifier": "m"
   },
@@ -9489,7 +9489,7 @@
       "can_provide": [
         "genome-taxonomy-txt"
       ],
-      "command_line_usage": "anvi-estimate-scg-taxonomy [-h] [-c CONTIGS_DB] [-m] [-p PROFILE_DB] [-C COLLECTION_NAME] [-e FILE_PATH] [-M FILE_PATH] [-o FILE_PATH] [--per-scg-output-file FILE_PATH] [-O FILENAME_PREFIX] [--taxonomic-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [--matrix-format] [--raw-output] [--tree-output] [--tree-output-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [-T NUM_THREADS] [-S SCG_NAME] [--report-scg-sequences-file-prefix FILE NAME PREFIX] [--report-scg-frequencies FILE_PATH] [--just-do-it] [--skip-checking-genome-hashes] [--simplify-taxonomy-information] [--compute-scg-coverages] [--presence-absence-only] [--update-profile-db-with-taxonomy] [-r PATH]",
+      "command_line_usage": "anvi-estimate-scg-taxonomy [-h] [-c CONTIGS_DB] [-m] [-p PROFILE_DB] [-C COLLECTION_NAME] [-e FILE_PATH] [-M FILE_PATH] [-o FILE_PATH] [--per-scg-output-file FILE_PATH] [-O FILENAME_PREFIX] [--taxonomic-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [--matrix-format] [--raw-output] [--tree-output] [--tree-output-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [-T NUM_THREADS] [-S SCG_NAME] [--report-scg-sequences-file-prefix FILE NAME PREFIX] [--report-scg-frequencies FILE_PATH] [--just-do-it] [--skip-checking-genome-hashes] [--simplify-taxonomy-information] [--compute-scg-coverages] [--presence-absence-only] [--update-profile-db-with-taxonomy] [--scgs-taxonomy-data-dir PATH]",
       "parameter_groups": [
         {
           "title": "INPUT #1",
@@ -9884,11 +9884,10 @@
           "parameters": [
             {
               "flags": [
-                "-r",
-                "--taxonomy-database"
+                "--scgs-taxonomy-data-dir"
               ],
-              "dest": "taxonomy_database",
-              "help": "Path to the directory that contains the BLAST databases for single-copy core genes. You will almost never need to use this parameter unless you are trying something very fancy. But when you do, you can tell anvi'o where to look for database files through this parameter.",
+              "dest": "scgs_taxonomy_data_dir",
+              "help": "The directory for SCGs data to be stored (or read from, depending on the context). If you leave it as is without specifying anything, anvi'o will set up everything in (or try to read things from) a pre-defined default directory. The advantage of using the default directory at the time of set up is that every user of anvi'o on a computer system will be using a single data directory, but then you may need to run the setup program with superuser privileges. If you don't have superuser privileges, then you can use this parameter to tell anvi'o the location you wish to use to setup your databases. If you are using a program (such as `anvi-run-scg-taxonomy` or `anvi-estimate-scg-taxonomy`) you will have to use this parameter to tell those programs where your data are.",
               "metavar": "PATH",
               "default": null,
               "choices": null,
@@ -9933,7 +9932,7 @@
       "can_provide": [
         "genome-taxonomy-txt"
       ],
-      "command_line_usage": "anvi-estimate-trna-taxonomy [-h] [-c CONTIGS_DB] [-m] [-p PROFILE_DB] [-C COLLECTION_NAME] [-M FILE_PATH] [--dna-sequence DNA SEQ] [--max-num-target-sequences NUMBER] [-o FILE_PATH] [--per-anticodon-output-file FILE_PATH] [-O FILENAME_PREFIX] [--taxonomic-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [--matrix-format] [--raw-output] [--tree-output] [--tree-output-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [-T NUM_THREADS] [-S ANTICODON] [--report-anticodon-frequencies FILE_PATH] [--just-do-it] [--simplify-taxonomy-information] [--compute-anticodon-coverages] [--update-profile-db-with-taxonomy] [-r PATH]",
+      "command_line_usage": "anvi-estimate-trna-taxonomy [-h] [-c CONTIGS_DB] [-m] [-p PROFILE_DB] [-C COLLECTION_NAME] [-M FILE_PATH] [--dna-sequence DNA SEQ] [--max-num-target-sequences NUMBER] [-o FILE_PATH] [--per-anticodon-output-file FILE_PATH] [-O FILENAME_PREFIX] [--taxonomic-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [--matrix-format] [--raw-output] [--tree-output] [--tree-output-level {t_domain,t_phylum,t_class,t_order,t_family,t_genus,t_species}] [-T NUM_THREADS] [-S ANTICODON] [--report-anticodon-frequencies FILE_PATH] [--just-do-it] [--simplify-taxonomy-information] [--compute-anticodon-coverages] [--update-profile-db-with-taxonomy] [--trna-taxonomy-data-dir PATH]",
       "parameter_groups": [
         {
           "title": "INPUT #1",
@@ -10308,11 +10307,10 @@
           "parameters": [
             {
               "flags": [
-                "-r",
-                "--taxonomy-database"
+                "--trna-taxonomy-data-dir"
               ],
-              "dest": "taxonomy_database",
-              "help": "Path to the directory that contains the BLAST databases for single-copy core genes. You will almost never need to use this parameter unless you are trying something very fancy. But when you do, you can tell anvi'o where to look for database files through this parameter.",
+              "dest": "trna_taxonomy_data_dir",
+              "help": "The directory for tRNA taxonomy data to be stored (or read from, depending on the context). If you leave it as is without specifying anything, anvi'o will set up everything in (or try to read things from) a pre-defined default directory. The advantage of using the default directory at the time of set up is that every user of anvi'o on a computer system will be using a single data directory, but then you may need to run the setup program with superuser privileges. If you don't have superuser privileges, then you can use this parameter to tell anvi'o the location you wish to use to setup your databases. If you are using a program (such as `anvi-run-trna-taxonomy` or `anvi-estimate-trna-taxonomy`) you will have to use this parameter to tell those programs where your data are.",
               "metavar": "PATH",
               "default": null,
               "choices": null,

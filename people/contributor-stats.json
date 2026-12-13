@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2507,
+        "total_commits": 2513,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,12 +168,12 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 166
+            "2026": 172
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "Classify I34 tRNA-seq seeds in `anvi-run-trna-taxonomy` by also searching seeds labeled GCG and GAG against ACG and AAG genes and keeping the genes with the best-scoring alignment",
-        "latest_commit_hash": "72462d3deac8e993d729fcb26d2160ee40d937d4",
-        "latest_commit_date": "15 November 2026"
+        "latest_commit_message": "let `anvi-estimate-scg-taxonomy` read SCG taxonomy data from a non-default directory with `--scgs-taxonomy-data-dir`",
+        "latest_commit_hash": "9ec3b9551c5c737bf640c8caa9304a94a6dab7f7",
+        "latest_commit_date": "12 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,
