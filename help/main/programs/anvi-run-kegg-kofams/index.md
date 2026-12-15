@@ -258,6 +258,8 @@ The code that generates this web page ensures that this information is the lates
 ## Additional Resources
 
 
+* [A publication that validates the bitscore relaxation heuristic (Kananen &amp; Veseli et al 2025)](https://doi.org/10.1093/bioadv/vbaf039)
+
 
 {:.notice}
 Are you aware of resources that may help users better understand the utility of this program? Please feel free to edit [this file](https://github.com/merenlab/anvio/blob/master/anvio/cli/run_kegg_kofams.py) on GitHub. If you are not sure how to do that, find the `__resources__` tag in [this file](https://github.com/merenlab/anvio/blob/master/anvio/cli/interactive.py) to see an example.

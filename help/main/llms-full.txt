@@ -2,7 +2,7 @@
 
 > anvi'o is an open-source platform for microbial 'omics. This file contains the help pages for every anvi'o workflow, program, and artifact (the files and concepts programs use and produce). Each entry is a level-two section titled `<name> (<kind>)`.
 
-Generated 14 Dec 26 04:07:50 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
+Generated 15 Dec 26 04:08:38 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
 
 - Anvi'o version: eunice (v9-dev)
 - Profile DB version: 43
@@ -1935,7 +1935,7 @@ When you use `--cluster`, snakemake also requires you to tell it how many jobs m
 
 In the example above, `--jobs 10` means that at most 10 jobs are submitted to the queue in parallel. Note that this is a count of *jobs*, not CPUs: if those 10 jobs each request 20 threads, that is 200 CPUs. To cap the *total* number of threads (CPUs) used across all running jobs, snakemake uses a resource called `nodes` — every anvi'o workflow rule declares a `nodes` value equal to its number of threads. **anvi'o sets this `nodes` budget for you automatically**, using the `max_threads` value from your config file, so you normally do not need to pass `--resources` at all.
 
-**Note:** If you want to set the total-CPU ceiling explicitly — for example, to a value different from your config's `max_threads` — you can pass it yourself with `--resources nodes=MAX_THREAD`. For instance, adding `--resources nodes=48` to `--additional-params` guarantees that the combined number of threads requested by all simultaneously running jobs never exceeds 48 (so if you have 3 jobs each requiring 20 threads, only two would run in parallel). An explicit `--resources` value always takes precedence over the one anvi'o would otherwise derive from `max_threads`. One caveat: for the automatic behavior to kick in, let anvi'o manage `--cores` for you (i.e. use `--jobs` as in the example above rather than passing your own `--cores`); if you pass `--cores` yourself, anvi'o assumes you are managing resources manually and will not auto-set `nodes`.
+**Note:** If you want to set the total-CPU ceiling explicitly — for example, to a value different from your config's `max_threads` — you can pass it yourself with `--resources nodes=MAX_THREAD`. For instance, adding `--resources nodes=48` to `--additional-params` guarantees that the combined number of threads requested by all simultaneously running jobs never exceeds 48 (so if you have 3 jobs each requiring 20 threads, only two would run in parallel). An explicit `--resources` value always takes precedence over the one anvi'o would otherwise derive from `max_threads`. One caveat: for the automatic behavior to kick in, let anvi'o manage `--cores` for you (i.e. use `--jobs` as in the example above rather than passing your own `--cores`); if you pass `--cores` yourself, anvi'o assumes you are managing resources manually and will not auto-set `nodes`. anvi'o does not set `nodes` with `--immediate-submit` either, since snakemake never frees resources when it submits all jobs at once.
 
 #### How to use metaSPAdes for assembly
 
@@ -8203,6 +8203,12 @@ anvi-gen-structure-database -c contigs-db \
                             -o STRUCTURE.db
 ```
 
+Before predicting anything, anvi'o also checks that there is exactly one MSA per gene, and that each MSA was built for the sequence of the gene it is named after. It does this right after the MSA step when the MSAs are made with a local ColabFold database (`--colabfold-db`), and again when `--only-predict` resumes from a checkpoint.
+
+### When ColabFold does not predict every gene
+
+ColabFold may not predict every gene. Most often a protein is too long for the memory available: the memory a prediction needs grows with the square of the protein's length, and ColabFold falls back on the main memory of the machine once the GPU memory is full, where the system may kill it. Anvi'o never throws away the structures ColabFold did predict. It stores them in the structure-db and reads ColabFold's log to tell you which genes are missing and why. It writes the missing genes to a `*-COLABFOLD-RETRY.txt` file next to the structure-db (for a pangenome, their gene clusters, since a pangenome is updated by gene cluster) and prints the anvi-update-structure-database command that predicts them. Genes that ran out of memory would fail again on the same machine, so they are written to a separate `*-COLABFOLD-OUT-OF-MEMORY.txt` file, with a command of their own to run on a machine with more memory. These files never replace those of an earlier run: if one already exists, anvi'o adds a number to the new one's name (`*-COLABFOLD-RETRY-2.txt`, and so on), and the command it prints names the new file. If ColabFold stopped before it was done (for instance because it was killed), anvi-gen-structure-database exits with an error after storing what was predicted. If ColabFold ended with an error only after predicting every gene, anvi'o warns you instead, since your structure-db is complete.
+
 ### Basic import run
 
 If you already possess structures and would like to create a structure-db for downstream anvi'o uses such as anvi-display-structure, you should create a external-structures file. Then, create the database as follows:
@@ -13866,6 +13872,10 @@ anvi-run-kegg-kofams -c contigs-db \
                      --include-nt-KOs
 ```
 
+Resources:
+
+- [A publication that validates the bitscore relaxation heuristic (Kananen & Veseli et al 2025)](https://doi.org/10.1093/bioadv/vbaf039)
+
 ## anvi-run-ncbi-cogs (program)
 
 - URL: https://anvio.org/help/main/programs/anvi-run-ncbi-cogs/
@@ -14000,7 +14010,7 @@ To run this program, you'll need to have set up two things:
 1. a trna-taxonomy-db, which you can set up by running anvi-setup-trna-taxonomy.
 2. the 'transfer-RNAs' HMM hits in your contigs-db, which you can set up by running anvi-scan-trnas
 
-This program will then go through the tRNA hits in your contigs database and search them against the sequences in the [GTDB](https://gtdb.ecogenomic.org/) databases that you downloaded to assign them taxonomy.
+This program will then go through the tRNA hits in your contigs database and search them against the sequences in the [GTDB](https://gtdb.ecogenomic.org/) databases that you downloaded to assign them taxonomy. By default, it ignores any alignment to a GTDB sequence that covers less than 90% of the tRNA sequence. A short alignment can have a higher percent identity than full-length ones and would otherwise decide the consensus taxonomy.
 
 ### Basic run
 
@@ -14022,8 +14032,9 @@ When changing these parameters, it might be a good idea to run anvi-estimate-trn
 
 1. `--max-num-target-sequences`: the number of hits that this program considers for each tRNA sequence before making a final decision for the taxonomy association. The default is 100, but if you want to ensure that you have accurate data at the expense of some runtime, you can increase it.
 2. `--min-percent-identity`: the minimum percent alignment needed to consider something a hit.  The default is 90, but if you're not getting any hits on a specific sequence, you can decrease it at the risk of getting some nonsense results.
+3. `--min-alignment-fraction`: the minimum fraction of a tRNA sequence that an alignment must cover for its hit to be considered. The default is 0.9. Set it to 0 to consider all alignments.
 
-Finally, this program does not usually have an output file, but if desired you can add the parameter `--all-hits-output-file` to store the list of hits that anvi'o looked at to determine the consensus hit for each sequence. The `searched_anticodon` column in this file gives the anticodon of the genes each hit comes from, which differs from the column `anticodon` only for the tRNA-seq seeds with I34 that are enumerated above.
+Finally, this program does not usually have an output file, but if desired you can add the parameter `--all-hits-output-file` to store the list of hits that anvi'o looked at to determine the consensus hit for each sequence. Hits whose alignments cover less than the minimum fraction of a sequence are not listed. The `searched_anticodon` column in this file gives the anticodon of the genes each hit comes from, which differs from the column `anticodon` only for the tRNA-seq seeds with I34 that are enumerated above.
 
 ## anvi-run-workflow (program)
 
@@ -14084,7 +14095,7 @@ Each workflow run also creates a tab-delimited manifest in the same workflow-spe
 00_LOGS/<workflow-or-run-name>/<workflow-name>-workflow-manifest.tsv
 ```
 
-This file lists the status of each Snakemake job, the rule name, the `group` and `read` wildcards when they exist, the rule log path, and the Snakemake log path when Snakemake reports one. If a workflow stops because a rule failed, this manifest is often the quickest way to find the relevant rule log.
+This file lists the status of each Snakemake job, the rule name, the `group` and `read` wildcards when they exist, the rule log path, and the Snakemake log path when Snakemake reports one. If a workflow stops because a rule failed, this manifest is often the quickest way to find the relevant rule log. A run with `--quiet`, `-q`, `--immediate-submit` or `--is` among its `-A` parameters writes no manifest, since Snakemake then does not report finished jobs.
 
 Resources:
 

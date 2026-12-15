@@ -22,7 +22,7 @@
         "latest_commit_date": "10 December 2026"
     },
     "FlorianTrigodet": {
-        "total_commits": 580,
+        "total_commits": 597,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -36,12 +36,12 @@
             "2023": 36,
             "2024": 24,
             "2025": 131,
-            "2026": 363
+            "2026": 380
         },
-        "top_file": "anvio/workflows/metagenomics/__init__.py",
-        "latest_commit_message": "update Florian + Iva email",
-        "latest_commit_hash": "6f28d4b9c2f395dec0aed148aac6a9e0d222ba68",
-        "latest_commit_date": "08 December 2026"
+        "top_file": "anvio/structureops.py",
+        "latest_commit_message": "correct the --amber note",
+        "latest_commit_hash": "a87d104bab902bc0f6fb02c0c2bb13958cc25949",
+        "latest_commit_date": "14 December 2026"
     },
     "watsonar": {
         "total_commits": 10,
@@ -110,7 +110,7 @@
         "latest_commit_date": "31 July 2025"
     },
     "ivagljiva": {
-        "total_commits": 2754,
+        "total_commits": 2755,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -124,12 +124,12 @@
             "2023": 174,
             "2024": 221,
             "2025": 315,
-            "2026": 239
+            "2026": 240
         },
         "top_file": "anvio/kegg.py",
-        "latest_commit_message": "fix KeyError when unregistering worker processes",
-        "latest_commit_hash": "b51e9292f290d7173862b416f312ab04cbaa0e59",
-        "latest_commit_date": "09 December 2026"
+        "latest_commit_message": "add link to validation paper for anvi-run-kegg-kofams",
+        "latest_commit_hash": "28b70dd3f17d64d63dce713c93e38d08f3b49d76",
+        "latest_commit_date": "14 December 2026"
     },
     "moritzbuck": {
         "total_commits": 3,
@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2513,
+        "total_commits": 2523,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,12 +168,12 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 172
+            "2026": 182
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "let `anvi-estimate-scg-taxonomy` read SCG taxonomy data from a non-default directory with `--scgs-taxonomy-data-dir`",
-        "latest_commit_hash": "9ec3b9551c5c737bf640c8caa9304a94a6dab7f7",
-        "latest_commit_date": "12 December 2026"
+        "latest_commit_message": "add `--min-alignment-fraction` of `anvi-run-trna-taxonomy` to the trnaseq workflow config, with the program's default of 0.9",
+        "latest_commit_hash": "d7a171bb17979e34f5af35bf97c2b5db4d1d4a6a",
+        "latest_commit_date": "14 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,
