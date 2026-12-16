@@ -1188,7 +1188,7 @@
         "latest_commit_date": null
     },
     "xvazquezc": {
-        "total_commits": 9,
+        "total_commits": 10,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -1202,12 +1202,12 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 4
+            "2026": 5
         },
-        "top_file": "anvio/clustering.py",
-        "latest_commit_message": "remove dup hamming",
-        "latest_commit_hash": "e57fde160fd762a6f538c1a0870a584ebf641002",
-        "latest_commit_date": "06 January 2026"
+        "top_file": "anvio/data/misc/PEOPLE/CONTRIBUTORS.yaml",
+        "latest_commit_message": "contributor info update",
+        "latest_commit_hash": "6acf426dd8897ca2b5e6bef13dda79ba279d7223",
+        "latest_commit_date": "15 December 2026"
     },
     "dutter": {
         "total_commits": 4,
