@@ -2,7 +2,7 @@
 
 > anvi'o is an open-source platform for microbial 'omics. This file contains the help pages for every anvi'o workflow, program, and artifact (the files and concepts programs use and produce). Each entry is a level-two section titled `<name> (<kind>)`.
 
-Generated 16 Dec 26 04:06:34 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
+Generated 17 Dec 26 04:06:57 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
 
 - Anvi'o version: eunice (v9-dev)
 - Profile DB version: 43
@@ -9524,7 +9524,7 @@ anvi-get-sequences-for-gene-clusters -g genomes-storage-db \
                                      -o genes-fasta
 ```
 
-Anvi'o picks the representative using a medoid-based strategy: it discards length outliers, prefers complete (non-partial) gene calls, and selects the sequence that is most similar to the others in the gene cluster. The resulting fasta uses the gene cluster names as deflines and contains no gap characters.
+Anvi'o picks the representative using a medoid-based strategy: it discards length outliers, prefers complete (non-partial) gene calls, and selects the sequence that is most similar to the others in the gene cluster. Anvi'o also prefers a gene with a 'clean' amino acid sequence: if the most representative sequence contains an ambiguous residue such as X, anvi'o picks the next best clean one instead. If no sequence in a gene cluster is clean, anvi'o still reports the best one and lists these gene clusters in a warning, since such sequences may not suit every downstream analysis (structure prediction with anvi-gen-structure-database, for instance, skips them). The resulting fasta uses the gene cluster names as deflines and contains no gap characters.
 
 This flag requires a pangenome for which gene alignments were computed (i.e., **not** created with `--skip-alignments`), and it cannot be combined with `--concatenate-gene-clusters` or `--report-DNA-sequences`. It honors all the same selection and filtering options described below, as well as `--split-output-per-gene-cluster`.
 
@@ -10709,7 +10709,7 @@ The parameter, `--max-mismatches`, sets the maximum number of mismatches allowed
 
 Selected seed sequences (permuted or not) may differ from aligned gene sequences for two principal reasons. First, the seed can have undetected modification-induced nucleotide substitutions (or indels, which are ignored here). For example, A34 in many tRNAs can be fully modified to inosine, which is detected as a G rather than A in tRNA-seq reads. Second, the seed can have a single nucleotide variant that differs from the contig sequence. It is not uncommon for populations to have tRNAs with SNVs. When a seed is assigned to multiple genes (each gene is assigned the seed that best matches it), it may be possible to distinguish latent modifications from SNVs: if the different genes contain different nucleotides at the position in question, the seed mismatch is likely due to a SNV rather than a modification.
 
-Alignments are ungapped and must cover the full length of the seed query, except for the post-transcriptional G added to the 5' end of tRNA-His, which may precede the 5' end of the gene. BLAST alignments are local, stopping short of mismatches near the ends of the seed, so each BLAST hit is extended to the whole seed before its mismatches are counted. The BLAST word size is set from the length of the shortest seed and `--max-mismatches`, so that seeds with mismatches spread along their length are still found. Since tRNA-seq reads start from the 3' end of tRNA and often stop before the 5' end, seeds need not cover the whole tRNA gene (unless specified in the trnaseq workflow). Seeds must align with the 3' end of the gene or with the 3' end of the gene **less** the 3 nucleotides, CCA: the 3'-CCA acceptor sequence was removed from the seed sequence, as it is often, **but not always**, added post-transcriptionally.
+Alignments are ungapped and must cover the full length of the seed query, except for the post-transcriptional G added to the 5' end of tRNA-His, which may precede the 5' end of the gene. BLAST alignments are local, stopping short of mismatches near the ends of the seed, so each BLAST hit is extended to the whole seed before its mismatches are counted. The BLAST word size is set from the length of the shortest seed and `--max-mismatches`, so that seeds with mismatches spread along their length are still found. Seeds are searched in batches, each by a single-threaded BLAST run, with as many runs at a time as `--num-threads`. The alignments of a batch are filtered as soon as its search finishes, so memory and temporary disk use depend on the number of threads rather than the number of seeds. Since tRNA-seq reads start from the 3' end of tRNA and often stop before the 5' end, seeds need not cover the whole tRNA gene (unless specified in the trnaseq workflow). Seeds must align with the 3' end of the gene or with the 3' end of the gene **less** the 3 nucleotides, CCA: the 3'-CCA acceptor sequence was removed from the seed sequence, as it is often, **but not always**, added post-transcriptionally.
 
 ## anvi-interactive (program)
 
