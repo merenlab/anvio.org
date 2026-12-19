@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2525,
+        "total_commits": 2541,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,12 +168,12 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 184
+            "2026": 200
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "fix shifted per-position coverages in the seed tables of `anvi-tabulate-trnaseq`",
-        "latest_commit_hash": "9a06fef0923251e21119e5d9801252ccbe28062b",
-        "latest_commit_date": "16 December 2026"
+        "latest_commit_message": "stop `anvi-merge-trnaseq` from crashing when no sequence of an input database has the `--feature-threshold` feature",
+        "latest_commit_hash": "ef7415bc281e4602a357106752030cfa788bd314",
+        "latest_commit_date": "18 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,
