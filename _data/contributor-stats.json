@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2541,
+        "total_commits": 2553,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,12 +168,12 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 200
+            "2026": 212
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "stop `anvi-merge-trnaseq` from crashing when no sequence of an input database has the `--feature-threshold` feature",
-        "latest_commit_hash": "ef7415bc281e4602a357106752030cfa788bd314",
-        "latest_commit_date": "18 December 2026"
+        "latest_commit_message": "keep all normalized sequences that `anvi-trnaseq` aligns with indels to a modified sequence, not just the last one, which a lookup of a missing key had done since June 2021, dropping the reads of the others, and assemble several of them correctly",
+        "latest_commit_hash": "fccb4f17c9f5fb9b44e398f9d072d100a7c51ca4",
+        "latest_commit_date": "19 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,
