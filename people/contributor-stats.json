@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2561,
+        "total_commits": 2570,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,12 +168,12 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 220
+            "2026": 229
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "stop `anvi-trnaseq` from doubling the `feature`, `unconserved`, and `unpaired` tables when it restarts from a checkpoint",
-        "latest_commit_hash": "285ac8ba8a68ca6324b457471acc9507fc4be4e8",
-        "latest_commit_date": "20 December 2026"
+        "latest_commit_message": "remove unused variables from `anvi-tabulate-trnaseq` and `anvi-plot-trnaseq`",
+        "latest_commit_hash": "d3807d4ab36527a86af509c94cb7d36433650aec",
+        "latest_commit_date": "21 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,
