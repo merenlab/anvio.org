@@ -2,7 +2,7 @@
 
 > anvi'o is an open-source platform for microbial 'omics. This file contains the help pages for every anvi'o workflow, program, and artifact (the files and concepts programs use and produce). Each entry is a level-two section titled `<name> (<kind>)`.
 
-Generated 22 Dec 26 04:06:19 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
+Generated 23 Dec 26 04:07:28 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
 
 - Anvi'o version: eunice (v9-dev)
 - Profile DB version: 43
@@ -14,7 +14,7 @@ Generated 22 Dec 26 04:06:19 from anvi'o 9-dev (eunice). Online version: https:/
 - Genome data storage version: 8
 - Structure DB version: 4
 - KEGG Modules DB version: 4
-- tRNA-seq DB version: 2
+- tRNA-seq DB version: 3
 
 ## contigs (workflow)
 
@@ -24763,7 +24763,7 @@ Once you have these databases, you'll want to search the single-copy core genes 
 
 This tabular file contains data on the nonspecific coverages of tRNA-seq seeds.
 
-Nonspecific coverage represents reads that are not unique to a single tRNA seed. When a seed contains more than one sequence from a sample, it also includes reads shared by these sequences, counted once per sequence. See the trnaseq-profile-db artifact for a fuller explanation of specific versus nonspecific coverage. The rows and columns of this table are identical to seeds-specific-txt except for the type of coverage data reported in each.
+Nonspecific coverage represents reads that are not unique to a single tRNA seed. See the trnaseq-profile-db artifact for a fuller explanation of specific versus nonspecific coverage. The rows and columns of this table are identical to seeds-specific-txt except for the type of coverage data reported in each.
 
 This file is produced by anvi-tabulate-trnaseq. The artifact for that program describes this and related tables in detail.
 
@@ -24795,7 +24795,7 @@ The seeds shown in this table are also shown in the seeds-specific-txt example. 
 
 This tabular file contains data on the specific coverages of tRNA-seq seeds.
 
-Specific coverage represents reads that are assigned uniquely to a tRNA seed. When a seed contains more than one sequence from a sample, reads shared by these sequences are nonspecific instead. See the trnaseq-profile-db artifact for a fuller explanation of specific versus nonspecific coverage. The rows and columns of this table are identical to seeds-non-specific-txt except the type of coverage data reported in each.
+Specific coverage represents reads that are assigned uniquely to a tRNA seed. See the trnaseq-profile-db artifact for a fuller explanation of specific versus nonspecific coverage. The rows and columns of this table are identical to seeds-non-specific-txt except the type of coverage data reported in each.
 
 This file is produced by anvi-tabulate-trnaseq. The artifact for that program describes this and related tables in detail.
 
@@ -25145,6 +25145,7 @@ The series of steps implemented in anvi-trnaseq sequentially adds the following 
 * "Trimmed" tRNA sequences, formed from unique sequences only differing by 3' nucleotides of the CCA acceptor region and 5' nucleotides beyond the acceptor stem
 * "Normalized" tRNA sequences, formed by dereplicating trimmed tRNA sequences that are 3' fragments from incomplete reverse transcription and by mapping biological 5' and interior tRNA fragments
 * Potentially modified tRNA sequences, formed by clustering normalized tRNA sequences and retaining those clusters that differ by 3-4 nucleotides at aligned positions
+* Placements of trimmed tRNA sequences found in more than one normalized or modified tRNA sequence, used by anvi-merge-trnaseq to count each read once in a seed
 
 This database is the key input to **anvi-merge-trnaseq**, which takes one or more databases comprising the samples in an experiment and generates a trnaseq-contigs-db of tRNA seed sequences and trnaseq-profile-dbs. These tRNA-seq variant contigs and profile databases can then be manipulated and displayed in anvi'o like normal contigs-dbs and profile-dbs.
 
@@ -25188,7 +25189,7 @@ This database is created by the program, anvi-merge-trnaseq, which is part of th
 
 ### Specific and nonspecific coverage
 
-The coverage of tRNA seeds by tRNA-seq reads is determined differently than the coverage of contigs by metagenomic reads. Metagenomic contigs are constructed by an assembly tool and reads are assigned to contigs by a mapping tool. Reads that map to multiple contigs are randomly assigned to one contig. tRNA-seq seeds and coverages are found simultaneously by anvi-trnaseq and anvi-merge-trnaseq. Two types of coverage are tracked: **specific** coverage of reads unique to seeds and **nonspecific** coverage of reads in multiple seeds. The exception is a seed that contains more than one sequence from a sample: reads shared by these sequences count as nonspecific coverage of the seed, once per sequence, even if no other seed contains them. tRNA-seq reads are often short fragments found in numerous tRNAs; random assignment of these reads would distort tRNA abundances and coverage patterns.
+The coverage of tRNA seeds by tRNA-seq reads is determined differently than the coverage of contigs by metagenomic reads. Metagenomic contigs are constructed by an assembly tool and reads are assigned to contigs by a mapping tool. Reads that map to multiple contigs are randomly assigned to one contig. tRNA-seq seeds and coverages are found simultaneously by anvi-trnaseq and anvi-merge-trnaseq. Two types of coverage are tracked: **specific** coverage of reads unique to seeds and **nonspecific** coverage of reads in multiple seeds. A seed can contain more than one sequence from a sample, and a read in several of them counts once. tRNA-seq reads are often short fragments found in numerous tRNAs; random assignment of these reads would distort tRNA abundances and coverage patterns.
 
 Separate tRNA-seq profile databases are produced for specific and nonspecific coverages. A "combined" database containing both sets of data is produced by default for convenience, allowing specific and nonspecific coverages to be compared side-by-side in the anvi-interactive interface. A "summed" database of specific + nonspecific coverage can optionally be produced. The `--nonspecific-output` option of anvi-merge-trnaseq controls the production of nonspecific, combined, and summed databases.
 

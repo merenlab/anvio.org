@@ -22,7 +22,7 @@
         "latest_commit_date": "10 December 2026"
     },
     "FlorianTrigodet": {
-        "total_commits": 604,
+        "total_commits": 612,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -36,12 +36,12 @@
             "2023": 36,
             "2024": 24,
             "2025": 131,
-            "2026": 387
+            "2026": 395
         },
         "top_file": "anvio/structureops.py",
-        "latest_commit_message": "update documentation about clean-gene preference for rep picking",
-        "latest_commit_hash": "40280b08cc4c348a70f8d16dae78031fbe709634",
-        "latest_commit_date": "15 December 2026"
+        "latest_commit_message": "better EcoPhylo test checks",
+        "latest_commit_hash": "8b127e3d36e0ec1ef0cb43cd6c6842cf32436ba3",
+        "latest_commit_date": "22 December 2026"
     },
     "watsonar": {
         "total_commits": 10,
@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2570,
+        "total_commits": 2585,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,12 +168,12 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 229
+            "2026": 244
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "remove unused variables from `anvi-tabulate-trnaseq` and `anvi-plot-trnaseq`",
-        "latest_commit_hash": "d3807d4ab36527a86af509c94cb7d36433650aec",
-        "latest_commit_date": "21 December 2026"
+        "latest_commit_message": "update copyright date",
+        "latest_commit_hash": "d03d49836985c9078610b701b2dffb27613bd65b",
+        "latest_commit_date": "22 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,

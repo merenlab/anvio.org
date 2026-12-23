@@ -40,7 +40,7 @@ There are no anvi'o tools that generate this artifact, which means it is most li
 
 This tabular file contains data on the specific coverages of tRNA-seq seeds.
 
-Specific coverage represents reads that are assigned uniquely to a tRNA seed. When a seed contains more than one sequence from a sample, reads shared by these sequences are nonspecific instead. See the <span class="artifact-n">[trnaseq-profile-db](/help/main/artifacts/trnaseq-profile-db)</span> artifact for a fuller explanation of specific versus nonspecific coverage. The rows and columns of this table are identical to <span class="artifact-n">[seeds-non-specific-txt](/help/main/artifacts/seeds-non-specific-txt)</span> except the type of coverage data reported in each.
+Specific coverage represents reads that are assigned uniquely to a tRNA seed. See the <span class="artifact-n">[trnaseq-profile-db](/help/main/artifacts/trnaseq-profile-db)</span> artifact for a fuller explanation of specific versus nonspecific coverage. The rows and columns of this table are identical to <span class="artifact-n">[seeds-non-specific-txt](/help/main/artifacts/seeds-non-specific-txt)</span> except the type of coverage data reported in each.
 
 This file is produced by <span class="artifact-p">[anvi-tabulate-trnaseq](/help/main/programs/anvi-tabulate-trnaseq)</span>. The artifact for that program describes this and related tables in detail.
 
