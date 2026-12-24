@@ -43,7 +43,7 @@ You might see errors during the pip installation that include a line like `Build
 
 ## (4) Common problems
 
-{% include install/commons/known_issues.md %}
+{% include install/commons/known_issues.md version="dev" %}
 
 ## (5) Update conda activation script
 

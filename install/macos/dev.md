@@ -51,7 +51,7 @@ pip install -e .
 
 ## (4) Common problems
 
-{% include install/commons/known_issues.md %}
+{% include install/commons/known_issues.md version="dev" %}
 
 ### ClobberError with `libgfortran` and `gfortran`
 
