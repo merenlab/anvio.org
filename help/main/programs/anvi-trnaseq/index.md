@@ -49,7 +49,7 @@ A program to process reads from a tRNA-seq dataset to generate an anvi&#x27;o tR
 
 This program **analyzes a tRNA-seq library, generating de novo predictions of tRNA sequences, structures, and modification positions**.
 
-A FASTA file of merged paired-end tRNA-seq reads is required as input. This file is produced by the initial steps of the [trnaseq-workflow](../../workflows/trnaseq/), in which [Illumina-utils](https://github.com/merenlab/illumina-utils), merges paired-end reads and <span class="artifact-p">[anvi-script-reformat-fasta](/help/main/programs/anvi-script-reformat-fasta)</span> creates anvi'o-compliant deflines in the FASTA file.
+A FASTA file of merged paired-end tRNA-seq reads is required as input. This file is produced by the initial steps of the [trnaseq-workflow](../../workflows/trnaseq/), in which [Illumina-utils](https://github.com/merenlab/illumina-utils), merges paired-end reads and <span class="artifact-p">[anvi-script-reformat-fasta](/help/main/programs/anvi-script-reformat-fasta)</span> creates anvi'o-compliant deflines in the FASTA file. Reads with letters other than A, C, G, and T, such as N, are left out of the analysis, and their number is reported.
 
 The primary output of anvi-trnaseq is a <span class="artifact-n">[trnaseq-db](/help/main/artifacts/trnaseq-db)</span>. Supplemental outputs are also produced -- an analysis summary, a tabular file of unique sequences not identified as tRNA, an a tabular file of 5' and 3' extensions trimmed off mature tRNA.
 
@@ -76,6 +76,18 @@ anvi&#45;trnaseq &#45;f <span class="artifact&#45;n">[trnaseq&#45;fasta](/help/m
              &#45;&#45;treatment demethylase \
              &#45;&#45;overwrite&#45;output&#45;destinations
 </div>
+
+## How modified sequences are formed
+
+Many modified nucleotides are misread in reverse transcription, so reads of the same tRNA can have different nucleotides at a modified position. `anvi-trnaseq` predicts such a position where similar normalized sequences (see <span class="artifact-n">[trnaseq-db](/help/main/artifacts/trnaseq-db)</span>) have 3 or 4 different nucleotides, and groups these sequences into a **modified sequence**. How similar they must be is set by `--agglomeration-max-mismatch-freq`. Positions with only 2 different nucleotides are treated as differences between tRNAs, which are kept apart.
+
+A normalized sequence that fits more than one modified sequence is kept in only one of them. The modified sequence that gets it is the one whose longest normalized sequence ranks first by the following criteria, in order:
+
+* a complete tRNA feature profile,
+* greater length, not counting the 5'-G of tRNA-His, and
+* more reads that are found in no other normalized sequence.
+
+Modified nucleotides can also cause insertions and deletions. A normalized sequence that matches a member of a modified sequence, except for insertions or deletions, is added to that modified sequence afterward. If it fits more than one modified sequence, it is added to the modified sequence with the most reads, and modified sequences with a complete tRNA feature profile come before those without. If substitutions alone explain the differences from the member equally well, they are recorded instead of insertions and deletions, even at positions with only 2 different nucleotides. By default, <span class="artifact-p">[anvi-merge-trnaseq](/help/main/programs/anvi-merge-trnaseq)</span> only reports positions with a third nucleotide.
 
 ## Parameterize tRNA feature profiling
 

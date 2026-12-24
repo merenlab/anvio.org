@@ -109,7 +109,7 @@ The code that generates this web page ensures that this information is the lates
 ### Command line usage
 
 {% raw %}
-<div class="program-parameters-usage">anvi-gen-genomes-storage [-h] [-e FILE_PATH] [-i FILE_PATH] [--gene-caller GENE-CALLER] [--skip-checking-genome-hashes] -o GENOMES_STORAGE</div>
+<div class="program-parameters-usage">anvi-gen-genomes-storage [-h] [-e FILE_PATH] [-i FILE_PATH] [--gene-caller GENE-CALLER] [--skip-checking-genome-hashes] [--return-all-function-hits-for-each-gene] -o GENOMES_STORAGE</div>
 {% endraw %}
 
 ### Parameters and their descriptions
@@ -137,6 +137,8 @@ The code that generates this web page ensures that this information is the lates
 <dd class="parameter-details"><span class="parameter-help">The gene caller to utilize. Anvi&#x27;o supports multiple gene callers, and some operations (including this one) may require an explicit mentioning of which one to use. The default gene caller is identified automatically in most cases (based on whether the most frequent gene calls match to a known gene caller in anvi&#x27;o), but if you have a contigs-db generated with `--external-gene-callers` or something, you may have to pay extra attention here. Also, some HMM collections may add new gene calls into a given contigs-db as an ad-hoc fashion, so if you want to see all the options available to you in a given contigs database, please run the program `anvi-db-info` and take a look at the output.</span></dd>
 <dt class="parameter parameter-switch" id="parameter-skip_checking_genome_hashes"><code class="parameter-flags">--skip-checking-genome-hashes</code></dt>
 <dd class="parameter-details"><span class="parameter-help">Use this flag if you would like anvi&#x27;o to skip checking genome hashes. This is only relevant if you may have genomes in your internal or external genomes files that have identical sequences with different names AND if you are OK with it. You may be OK with it, for instance, if you are using `anvi-dereplicate-genomes` program to dereplicate genomes desribed in multiple collections in an anvi&#x27;o profile database that may be describing the same genome multiple times (see https://github.com/merenlab/anvio/issues/1397 for a case).</span></dd>
+<dt class="parameter parameter-switch" id="parameter-return_all_function_hits_for_each_gene"><code class="parameter-flags">--return-all-function-hits-for-each-gene</code></dt>
+<dd class="parameter-details"><span class="parameter-help">Keep all hits per gene for each shared annotation source, separated by &#x27;!!!&#x27;. Leave this flag off for workflows that expect one accession per gene and source.</span></dd>
 </dl>
 </section>
 <section class="parameter-group parameter-group-output">

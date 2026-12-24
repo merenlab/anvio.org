@@ -196,7 +196,7 @@ The code that generates this web page ensures that this information is the lates
 <dt class="parameter" id="parameter-genome_names"><code class="parameter-flags">-G, --genome-names</code> <code class="parameter-metavar">GENOME_NAMES</code></dt>
 <dd class="parameter-details"><span class="parameter-help">Genome names to &#x27;focus&#x27;. You can use this parameter to limit the genomes included in your analysis. You can provide these names as a comma-separated list of names, or you can put them in a file, where you have a single genome name in each line, and provide the file path.</span></dd>
 <dt class="parameter parameter-switch" id="parameter-first_functional_hit_only"><code class="parameter-flags">--first-functional-hit-only</code></dt>
-<dd class="parameter-details"><span class="parameter-help">Use this flag if you want to use on the first functional annotation when making ngrams and assigning annotations. In some cases, anvio reports more than one annotation when there are multiple good hits to the gene. When this happens, all annotations will be reported in order of alignment score and delimited by &#x27;!!!&#x27; e.g. &#x27;COG123!!!COG456!!!COG789&#x27;. This flag will report &#x27;COG123!!!COG456!!!COG789&#x27; as &#x27;COG123&#x27;.</span></dd>
+<dd class="parameter-details"><span class="parameter-help">Use only the first stored annotation when making ngrams and assigning annotations. For example, &#x27;COG123!!!COG456&#x27; becomes &#x27;COG123&#x27;. The first annotation is not necessarily the best scoring hit.</span></dd>
 </dl>
 </section>
 </div>

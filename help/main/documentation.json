@@ -48,7 +48,7 @@
         "3"
       ]
     ],
-    "date": "23 Dec 26 04:07:28",
+    "date": "24 Dec 26 04:06:29",
     "base_url": "/help/main",
     "version_short_identifier": "m"
   },
@@ -431,7 +431,7 @@
                 "--first-functional-hit-only"
               ],
               "dest": "first_functional_hit_only",
-              "help": "Use this flag if you want to use on the first functional annotation when making ngrams and assigning annotations. In some cases, anvio reports more than one annotation when there are multiple good hits to the gene. When this happens, all annotations will be reported in order of alignment score and delimited by '!!!' e.g. 'COG123!!!COG456!!!COG789'. This flag will report 'COG123!!!COG456!!!COG789' as 'COG123'.",
+              "help": "Use only the first stored annotation when making ngrams and assigning annotations. For example, 'COG123!!!COG456' becomes 'COG123'. The first annotation is not necessarily the best scoring hit.",
               "metavar": null,
               "default": false,
               "choices": null,
@@ -13490,7 +13490,7 @@
         "internal-genomes"
       ],
       "can_provide": [],
-      "command_line_usage": "anvi-gen-genomes-storage [-h] [-e FILE_PATH] [-i FILE_PATH] [--gene-caller GENE-CALLER] [--skip-checking-genome-hashes] -o GENOMES_STORAGE",
+      "command_line_usage": "anvi-gen-genomes-storage [-h] [-e FILE_PATH] [-i FILE_PATH] [--gene-caller GENE-CALLER] [--skip-checking-genome-hashes] [--return-all-function-hits-for-each-gene] -o GENOMES_STORAGE",
       "parameter_groups": [
         {
           "title": "EXTERNAL GENOMES",
@@ -13557,6 +13557,19 @@
               ],
               "dest": "skip_checking_genome_hashes",
               "help": "Use this flag if you would like anvi'o to skip checking genome hashes. This is only relevant if you may have genomes in your internal or external genomes files that have identical sequences with different names AND if you are OK with it. You may be OK with it, for instance, if you are using `anvi-dereplicate-genomes` program to dereplicate genomes desribed in multiple collections in an anvi'o profile database that may be describing the same genome multiple times (see https://github.com/merenlab/anvio/issues/1397 for a case).",
+              "metavar": null,
+              "default": false,
+              "choices": null,
+              "required": false,
+              "takes_value": false,
+              "nargs": 0
+            },
+            {
+              "flags": [
+                "--return-all-function-hits-for-each-gene"
+              ],
+              "dest": "return_all_function_hits_for_each_gene",
+              "help": "Keep all hits per gene for each shared annotation source, separated by '!!!'. Leave this flag off for workflows that expect one accession per gene and source.",
               "metavar": null,
               "default": false,
               "choices": null,
@@ -26183,7 +26196,7 @@
       ],
       "can_use": [],
       "can_provide": [],
-      "command_line_usage": "anvi-report-inversions [-h] [-P BAMS-AND-PROFILES-FILE] [--pre-computed-inversions INVERSIONS-FILE] [--min-coverage-to-define-stretches INT] [--min-stretch-length INT] [--min-distance-between-independent-stretches INT] [--num-nts-to-pad-a-stretch INT] [--min-ratio-of-normal-to-special-coverage FLOAT] [--min-detection-to-report-coverage-ratio FLOAT] [-l INT] [-m INT] [-d INT] [--min-mismatch-distance-to-first-base INT] [--palindrome-search-algorithm {numba,BLAST}] [--check-all-palindromes] [--process-only-inverted-reads] [-T NUM_THREADS] [--oligo-primer-base-length INT] [--skip-compute-inversion-activity] [--end-primer-search-after-x-hits END_PRIMER_SEARCH_AFTER_X_HITS] [--min-frequency-to-report MIN_FREQUENCY_TO_REPORT] [--skip-recovering-genomic-context] [--num-genes-to-consider-in-context INT] [--gene-caller GENE-CALLER] [--skip-search-for-motifs] [--num-of-motifs INT] [--verbose] [--target-contig CONTIG_NAME] [--target-region-start NUCLEOTIDE_POSITION] [--target-region-end NUCLEOTIDE_POSITION] [-o DIR_PATH]",
+      "command_line_usage": "anvi-report-inversions [-h] [-P BAMS-AND-PROFILES-FILE] [--pre-computed-inversions INVERSIONS-FILE] [--min-coverage-to-define-stretches INT] [--min-stretch-length INT] [--min-distance-between-independent-stretches INT] [--num-nts-to-pad-a-stretch INT] [--min-ratio-of-normal-to-special-coverage FLOAT] [--min-detection-to-report-coverage-ratio FLOAT] [-l INT] [-m INT] [-d INT] [--min-mismatch-distance-to-first-base INT] [--palindrome-search-algorithm {BLAST,numba}] [--check-all-palindromes] [--process-only-inverted-reads] [-T NUM_THREADS] [--oligo-primer-base-length INT] [--skip-compute-inversion-activity] [--end-primer-search-after-x-hits END_PRIMER_SEARCH_AFTER_X_HITS] [--min-frequency-to-report MIN_FREQUENCY_TO_REPORT] [--skip-recovering-genomic-context] [--num-genes-to-consider-in-context INT] [--gene-caller GENE-CALLER] [--skip-search-for-motifs] [--num-of-motifs INT] [--verbose] [--target-contig CONTIG_NAME] [--target-region-start NUCLEOTIDE_POSITION] [--target-region-end NUCLEOTIDE_POSITION] [-o DIR_PATH]",
       "parameter_groups": [
         {
           "title": "INPUT DATA",
@@ -27094,7 +27107,7 @@
                 "--installed-hmm-profile"
               ],
               "dest": "installed_hmm_profile",
-              "help": "When you run this program without any parameter, it will run all 5 HMM profiles installed on your system. Using this parameter, you can instruct anvi'o to run only one or more of the specific profiles of you choose. You can provide a comma-separated list of names for multiple profiles (but in that case don't put a space between each profile name). Here is the list of installed profiles available to you: 'Ribosomal_RNA_16S' (type: Ribosomal_RNA_16S); 'Ribosomal_RNA_18S' (type: Ribosomal_RNA_18S); 'Bacteria_71' (type: singlecopy); 'Protista_83' (type: singlecopy); 'Archaea_76' (type: singlecopy).",
+              "help": "When you run this program without any parameter, it will run all 5 HMM profiles installed on your system. Using this parameter, you can instruct anvi'o to run only one or more of the specific profiles of you choose. You can provide a comma-separated list of names for multiple profiles (but in that case don't put a space between each profile name). Here is the list of installed profiles available to you: 'Protista_83' (type: singlecopy); 'Bacteria_71' (type: singlecopy); 'Ribosomal_RNA_18S' (type: Ribosomal_RNA_18S); 'Archaea_76' (type: singlecopy); 'Ribosomal_RNA_16S' (type: Ribosomal_RNA_16S).",
               "metavar": "HMM PROFILE NAME(S)",
               "default": null,
               "choices": null,
@@ -29147,7 +29160,7 @@
         "fasta"
       ],
       "can_provide": [],
-      "command_line_usage": "anvi-search-palindromes [-h] [-c CONTIGS_DB] [-f FASTA file] [--dna-sequence DNA SEQ] [--palindrome-search-algorithm {numba,BLAST}] [-l INT] [-m INT] [-d INT] [--min-mismatch-distance-to-first-base INT] [--blast-word-size INT] [-T NUM_THREADS] [-o FILE_PATH] [--verbose]",
+      "command_line_usage": "anvi-search-palindromes [-h] [-c CONTIGS_DB] [-f FASTA file] [--dna-sequence DNA SEQ] [--palindrome-search-algorithm {BLAST,numba}] [-l INT] [-m INT] [-d INT] [--min-mismatch-distance-to-first-base INT] [--blast-word-size INT] [-T NUM_THREADS] [-o FILE_PATH] [--verbose]",
       "parameter_groups": [
         {
           "title": "SEQUENCE SOURCE",
@@ -32035,7 +32048,7 @@
     "anvi-trnaseq": {
       "id": "program:anvi-trnaseq",
       "kind": "program",
-      "source_markdown": "This program **analyzes a tRNA-seq library, generating de novo predictions of tRNA sequences, structures, and modification positions**.\n\nA FASTA file of merged paired-end tRNA-seq reads is required as input. This file is produced by the initial steps of the [trnaseq-workflow](../../workflows/trnaseq/), in which [Illumina-utils](https://github.com/merenlab/illumina-utils), merges paired-end reads and %(anvi-script-reformat-fasta)s creates anvi'o-compliant deflines in the FASTA file.\n\nThe primary output of anvi-trnaseq is a %(trnaseq-db)s. Supplemental outputs are also produced -- an analysis summary, a tabular file of unique sequences not identified as tRNA, an a tabular file of 5' and 3' extensions trimmed off mature tRNA.\n\nThe `anvi-trnaseq --help` menu provides detailed explanations of the parameters controlling the multifacted analyses performed by the program.\n\n## Examples\n\n*Generate a %(trnaseq-db)s from a sample using 16 cores.*\n\n{{ codestart }}\nanvi-trnaseq -f %(trnaseq-fasta)s \\\n             -S SAMPLE_NAME \\\n             -o OUTPUT_DIRECTORY \\\n             -T 16\n{{ codestop }}\n\n*Generate a %(trnaseq-db)s from a sample flagged as being treated with demethylase. The output directory is overwritten if it already exists.*\n\n{{ codestart }}\nanvi-trnaseq -f %(trnaseq-fasta)s \\\n             -S SAMPLE_NAME \\\n             -o OUTPUT_DIRECTORY \\\n             -T 16 \\\n             --treatment demethylase \\\n             --overwrite-output-destinations\n{{ codestop }}\n\n## Parameterize tRNA feature profiling\n\nFeature profiling parameters can be modified by the user by in an optional `.ini` file. For example, the user may want a more permissive definition of a tRNA (more false positive identifications of sequences as tRNA, fewer false negative failures to identify sequences as tRNA), increasing the number of unpaired nucleotides allowed in the T stem or increasing the number of unconserved canonical nucleotides allowed in the anticodon loop. Numerous structural parameters like these can be altered.\n\n*Write the `.ini` file to `param.ini`.*\n\n{{ codestart }}\nanvi-trnaseq --default-feature-param-file PARAM.ini\n{{ codestop }}\n\n*Nicely display the `.ini` defaults that can be written to the file in standard output.*\n\n{{ codestart }}\nanvi-trnaseq --print-default-feature-params\n{{ codestop }}\n",
+      "source_markdown": "This program **analyzes a tRNA-seq library, generating de novo predictions of tRNA sequences, structures, and modification positions**.\n\nA FASTA file of merged paired-end tRNA-seq reads is required as input. This file is produced by the initial steps of the [trnaseq-workflow](../../workflows/trnaseq/), in which [Illumina-utils](https://github.com/merenlab/illumina-utils), merges paired-end reads and %(anvi-script-reformat-fasta)s creates anvi'o-compliant deflines in the FASTA file. Reads with letters other than A, C, G, and T, such as N, are left out of the analysis, and their number is reported.\n\nThe primary output of anvi-trnaseq is a %(trnaseq-db)s. Supplemental outputs are also produced -- an analysis summary, a tabular file of unique sequences not identified as tRNA, an a tabular file of 5' and 3' extensions trimmed off mature tRNA.\n\nThe `anvi-trnaseq --help` menu provides detailed explanations of the parameters controlling the multifacted analyses performed by the program.\n\n## Examples\n\n*Generate a %(trnaseq-db)s from a sample using 16 cores.*\n\n{{ codestart }}\nanvi-trnaseq -f %(trnaseq-fasta)s \\\n             -S SAMPLE_NAME \\\n             -o OUTPUT_DIRECTORY \\\n             -T 16\n{{ codestop }}\n\n*Generate a %(trnaseq-db)s from a sample flagged as being treated with demethylase. The output directory is overwritten if it already exists.*\n\n{{ codestart }}\nanvi-trnaseq -f %(trnaseq-fasta)s \\\n             -S SAMPLE_NAME \\\n             -o OUTPUT_DIRECTORY \\\n             -T 16 \\\n             --treatment demethylase \\\n             --overwrite-output-destinations\n{{ codestop }}\n\n## How modified sequences are formed\n\nMany modified nucleotides are misread in reverse transcription, so reads of the same tRNA can have different nucleotides at a modified position. `anvi-trnaseq` predicts such a position where similar normalized sequences (see %(trnaseq-db)s) have 3 or 4 different nucleotides, and groups these sequences into a **modified sequence**. How similar they must be is set by `--agglomeration-max-mismatch-freq`. Positions with only 2 different nucleotides are treated as differences between tRNAs, which are kept apart.\n\nA normalized sequence that fits more than one modified sequence is kept in only one of them. The modified sequence that gets it is the one whose longest normalized sequence ranks first by the following criteria, in order:\n\n* a complete tRNA feature profile,\n* greater length, not counting the 5'-G of tRNA-His, and\n* more reads that are found in no other normalized sequence.\n\nModified nucleotides can also cause insertions and deletions. A normalized sequence that matches a member of a modified sequence, except for insertions or deletions, is added to that modified sequence afterward. If it fits more than one modified sequence, it is added to the modified sequence with the most reads, and modified sequences with a complete tRNA feature profile come before those without. If substitutions alone explain the differences from the member equally well, they are recorded instead of insertions and deletions, even at positions with only 2 different nucleotides. By default, %(anvi-merge-trnaseq)s only reports positions with a third nucleotide.\n\n## Parameterize tRNA feature profiling\n\nFeature profiling parameters can be modified by the user by in an optional `.ini` file. For example, the user may want a more permissive definition of a tRNA (more false positive identifications of sequences as tRNA, fewer false negative failures to identify sequences as tRNA), increasing the number of unpaired nucleotides allowed in the T stem or increasing the number of unconserved canonical nucleotides allowed in the anticodon loop. Numerous structural parameters like these can be altered.\n\n*Write the `.ini` file to `param.ini`.*\n\n{{ codestart }}\nanvi-trnaseq --default-feature-param-file PARAM.ini\n{{ codestop }}\n\n*Nicely display the `.ini` defaults that can be written to the file in standard output.*\n\n{{ codestart }}\nanvi-trnaseq --print-default-feature-params\n{{ codestop }}\n",
       "documentation_path": "anvio/docs/programs/anvi-trnaseq.md",
       "html_url": "https://anvio.org/help/main/programs/anvi-trnaseq/",
       "name": "anvi-trnaseq",
@@ -37964,7 +37977,7 @@
     "trnaseq-db": {
       "id": "artifact:trnaseq-db",
       "kind": "artifact",
-      "source_markdown": "A tRNA-seq database **contains information on tRNA sequences predicted from a single tRNA-seq sample**.\n\nThis database is the key output of **%(anvi-trnaseq)s**. That program predicts which reads are tRNA through structural profiling, clusters tRNA reads into discrete biological sequences, and predicts the positions of nucleotide modifications.\n\nThe series of steps implemented in %(anvi-trnaseq)s sequentially adds the following information to the database.\n\n* Unique sequences predicted to be tRNA, including read counts\n* Primary sequence and secondary structural features (stems and loops) predicted in each profiled tRNA\n* Unconserved nucleotides in the primary sequence that differ from expectation\n* Unpaired nucleotides in the stems\n* \"Trimmed\" tRNA sequences, formed from unique sequences only differing by 3' nucleotides of the CCA acceptor region and 5' nucleotides beyond the acceptor stem\n* \"Normalized\" tRNA sequences, formed by dereplicating trimmed tRNA sequences that are 3' fragments from incomplete reverse transcription and by mapping biological 5' and interior tRNA fragments\n* Potentially modified tRNA sequences, formed by clustering normalized tRNA sequences and retaining those clusters that differ by 3-4 nucleotides at aligned positions\n* Placements of trimmed tRNA sequences found in more than one normalized or modified tRNA sequence, used by %(anvi-merge-trnaseq)s to count each read once in a seed\n\nThis database is the key input to **%(anvi-merge-trnaseq)s**, which takes one or more databases comprising the samples in an experiment and generates a %(trnaseq-contigs-db)s of tRNA seed sequences and %(trnaseq-profile-db)ss. These tRNA-seq variant contigs and profile databases can then be manipulated and displayed in anvi'o like normal %(contigs-db)ss and %(profile-db)ss.\n",
+      "source_markdown": "A tRNA-seq database **contains information on tRNA sequences predicted from a single tRNA-seq sample**.\n\nThis database is the key output of **%(anvi-trnaseq)s**. That program predicts which reads are tRNA through structural profiling, clusters tRNA reads into discrete biological sequences, and predicts the positions of nucleotide modifications.\n\nThe series of steps implemented in %(anvi-trnaseq)s sequentially adds the following information to the database.\n\n* Unique sequences predicted to be tRNA, including read counts\n* Primary sequence and secondary structural features (stems and loops) predicted in each profiled tRNA\n* Unconserved nucleotides in the primary sequence that differ from expectation\n* Unpaired nucleotides in the stems\n* \"Trimmed\" tRNA sequences, formed from unique sequences only differing by 3' nucleotides of the CCA acceptor region and 5' nucleotides beyond the acceptor stem\n* \"Normalized\" tRNA sequences, formed by dereplicating trimmed tRNA sequences that are 3' fragments from incomplete reverse transcription and by mapping biological 5' and interior tRNA fragments\n* Potentially modified tRNA sequences, formed by clustering normalized tRNA sequences with 3-4 different nucleotides at aligned positions, each normalized sequence being in no more than one modified sequence\n* Placements of trimmed tRNA sequences found in more than one normalized or modified tRNA sequence, used by %(anvi-merge-trnaseq)s to count each read once in a seed\n\nThis database is the key input to **%(anvi-merge-trnaseq)s**, which takes one or more databases comprising the samples in an experiment and generates a %(trnaseq-contigs-db)s of tRNA seed sequences and %(trnaseq-profile-db)ss. These tRNA-seq variant contigs and profile databases can then be manipulated and displayed in anvi'o like normal %(contigs-db)ss and %(profile-db)ss.\n",
       "documentation_path": "anvio/docs/artifacts/trnaseq-db.md",
       "html_url": "https://anvio.org/help/main/artifacts/trnaseq-db/",
       "name": "TRNASEQ",

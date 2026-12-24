@@ -2,7 +2,7 @@
 
 > anvi'o is an open-source platform for microbial 'omics. This file contains the help pages for every anvi'o workflow, program, and artifact (the files and concepts programs use and produce). Each entry is a level-two section titled `<name> (<kind>)`.
 
-Generated 23 Dec 26 04:07:28 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
+Generated 24 Dec 26 04:06:29 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
 
 - Anvi'o version: eunice (v9-dev)
 - Profile DB version: 43
@@ -18318,7 +18318,7 @@ All tables include taxonomic annotations of the seeds; annotations are added to 
 
 This program **analyzes a tRNA-seq library, generating de novo predictions of tRNA sequences, structures, and modification positions**.
 
-A FASTA file of merged paired-end tRNA-seq reads is required as input. This file is produced by the initial steps of the [trnaseq-workflow](workflows/trnaseq/), in which [Illumina-utils](https://github.com/merenlab/illumina-utils), merges paired-end reads and anvi-script-reformat-fasta creates anvi'o-compliant deflines in the FASTA file.
+A FASTA file of merged paired-end tRNA-seq reads is required as input. This file is produced by the initial steps of the [trnaseq-workflow](workflows/trnaseq/), in which [Illumina-utils](https://github.com/merenlab/illumina-utils), merges paired-end reads and anvi-script-reformat-fasta creates anvi'o-compliant deflines in the FASTA file. Reads with letters other than A, C, G, and T, such as N, are left out of the analysis, and their number is reported.
 
 The primary output of anvi-trnaseq is a trnaseq-db. Supplemental outputs are also produced -- an analysis summary, a tabular file of unique sequences not identified as tRNA, an a tabular file of 5' and 3' extensions trimmed off mature tRNA.
 
@@ -18345,6 +18345,18 @@ anvi-trnaseq -f trnaseq-fasta \
              --treatment demethylase \
              --overwrite-output-destinations
 ```
+
+### How modified sequences are formed
+
+Many modified nucleotides are misread in reverse transcription, so reads of the same tRNA can have different nucleotides at a modified position. `anvi-trnaseq` predicts such a position where similar normalized sequences (see trnaseq-db) have 3 or 4 different nucleotides, and groups these sequences into a **modified sequence**. How similar they must be is set by `--agglomeration-max-mismatch-freq`. Positions with only 2 different nucleotides are treated as differences between tRNAs, which are kept apart.
+
+A normalized sequence that fits more than one modified sequence is kept in only one of them. The modified sequence that gets it is the one whose longest normalized sequence ranks first by the following criteria, in order:
+
+* a complete tRNA feature profile,
+* greater length, not counting the 5'-G of tRNA-His, and
+* more reads that are found in no other normalized sequence.
+
+Modified nucleotides can also cause insertions and deletions. A normalized sequence that matches a member of a modified sequence, except for insertions or deletions, is added to that modified sequence afterward. If it fits more than one modified sequence, it is added to the modified sequence with the most reads, and modified sequences with a complete tRNA feature profile come before those without. If substitutions alone explain the differences from the member equally well, they are recorded instead of insertions and deletions, even at positions with only 2 different nucleotides. By default, anvi-merge-trnaseq only reports positions with a third nucleotide.
 
 ### Parameterize tRNA feature profiling
 
@@ -25144,7 +25156,7 @@ The series of steps implemented in anvi-trnaseq sequentially adds the following 
 * Unpaired nucleotides in the stems
 * "Trimmed" tRNA sequences, formed from unique sequences only differing by 3' nucleotides of the CCA acceptor region and 5' nucleotides beyond the acceptor stem
 * "Normalized" tRNA sequences, formed by dereplicating trimmed tRNA sequences that are 3' fragments from incomplete reverse transcription and by mapping biological 5' and interior tRNA fragments
-* Potentially modified tRNA sequences, formed by clustering normalized tRNA sequences and retaining those clusters that differ by 3-4 nucleotides at aligned positions
+* Potentially modified tRNA sequences, formed by clustering normalized tRNA sequences with 3-4 different nucleotides at aligned positions, each normalized sequence being in no more than one modified sequence
 * Placements of trimmed tRNA sequences found in more than one normalized or modified tRNA sequence, used by anvi-merge-trnaseq to count each read once in a seed
 
 This database is the key input to **anvi-merge-trnaseq**, which takes one or more databases comprising the samples in an experiment and generates a trnaseq-contigs-db of tRNA seed sequences and trnaseq-profile-dbs. These tRNA-seq variant contigs and profile databases can then be manipulated and displayed in anvi'o like normal contigs-dbs and profile-dbs.
