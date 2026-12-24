@@ -5,7 +5,6 @@ conda install -y -c conda-forge -c bioconda python=3.10 \
         fasttree r-base r-tidyverse r-optparse r-stringi r-magrittr \
         bioconductor-qvalue meme ghostscript nodejs=20.12.2 llvmlite numba
 
-# try these separately, if they don't install, don't worry (it is sad, but OK):
+# try this separately, if it doesn't install, don't worry (it is sad, but OK):
 conda install -y -c bioconda fastani
-conda install -y -c conda-forge -c bioconda vmatch
 ```
