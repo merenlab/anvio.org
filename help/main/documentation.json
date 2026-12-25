@@ -48,7 +48,7 @@
         "3"
       ]
     ],
-    "date": "24 Dec 26 04:06:29",
+    "date": "25 Dec 26 04:07:45",
     "base_url": "/help/main",
     "version_short_identifier": "m"
   },
@@ -27107,7 +27107,7 @@
                 "--installed-hmm-profile"
               ],
               "dest": "installed_hmm_profile",
-              "help": "When you run this program without any parameter, it will run all 5 HMM profiles installed on your system. Using this parameter, you can instruct anvi'o to run only one or more of the specific profiles of you choose. You can provide a comma-separated list of names for multiple profiles (but in that case don't put a space between each profile name). Here is the list of installed profiles available to you: 'Protista_83' (type: singlecopy); 'Bacteria_71' (type: singlecopy); 'Ribosomal_RNA_18S' (type: Ribosomal_RNA_18S); 'Archaea_76' (type: singlecopy); 'Ribosomal_RNA_16S' (type: Ribosomal_RNA_16S).",
+              "help": "When you run this program without any parameter, it will run all 5 HMM profiles installed on your system. Using this parameter, you can instruct anvi'o to run only one or more of the specific profiles of you choose. You can provide a comma-separated list of names for multiple profiles (but in that case don't put a space between each profile name). Here is the list of installed profiles available to you: 'Ribosomal_RNA_16S' (type: Ribosomal_RNA_16S); 'Ribosomal_RNA_18S' (type: Ribosomal_RNA_18S); 'Bacteria_71' (type: singlecopy); 'Protista_83' (type: singlecopy); 'Archaea_76' (type: singlecopy).",
               "metavar": "HMM PROFILE NAME(S)",
               "default": null,
               "choices": null,
@@ -32068,7 +32068,7 @@
       ],
       "can_use": [],
       "can_provide": [],
-      "command_line_usage": "anvi-trnaseq [-h] [-f FASTA] [-S NAME] [-o DIR_PATH] [--treatment TREATMENT] [-W] [--description TEXT_FILE] [--write-checkpoints] [--load-checkpoint {profile,normalize,map_fragments,substitutions,indels}] [--feature-param-file FILE] [--threeprime-termini THREEPRIME_TERMINI] [--min-length-long-fiveprime INT] [--min-trna-fragment-size INT] [--agglomeration-max-mismatch-freq FLOAT] [--skip-INDEL-profiling] [--max-indel-freq FLOAT] [--left-indel-buffer INT] [--right-indel-buffer INT] [-T NUM_THREADS] [--skip-fasta-check] [--profiling-chunk-size INT] [--alignment-target-chunk-size INT] [--default-feature-param-file OUTPUT_FILENAME] [--print-default-feature-params]",
+      "command_line_usage": "anvi-trnaseq [-h] [-f FASTA] [-S NAME] [-o DIR_PATH] [--treatment TREATMENT] [-W] [--description TEXT_FILE] [--write-checkpoints] [--load-checkpoint {profile,normalize,map_fragments,substitutions,indels}] [--feature-param-file FILE] [--threeprime-termini THREEPRIME_TERMINI] [--min-length-long-fiveprime INT] [--min-trna-fragment-size INT] [--agglomeration-max-mismatch-freq FLOAT] [--skip-INDEL-profiling] [--max-indel-freq FLOAT] [--left-indel-buffer INT] [--right-indel-buffer INT] [-T NUM_THREADS] [--skip-fasta-check] [--profiling-chunk-size INT] [--default-feature-param-file OUTPUT_FILENAME] [--print-default-feature-params]",
       "parameter_groups": [
         {
           "title": "MANDATORY",
@@ -32361,19 +32361,6 @@
               "help": "Anvi'o manages memory consumption during tRNA feature profiling by chunking the unique input sequences. This parameter sets the maximum number of sequences in each chunk. Adjustment of this parameter has little effect on speed.",
               "metavar": "INT",
               "default": 100000,
-              "choices": null,
-              "required": false,
-              "takes_value": true,
-              "nargs": null
-            },
-            {
-              "flags": [
-                "--alignment-target-chunk-size"
-              ],
-              "dest": "alignment_target_chunk_size",
-              "help": "Anvi'o sequence alignment manages memory consumption by chunking the list of alignment targets, so that queries are aligned to the first chunk of targets, then the second chunk, and so on. This parameter sets the maximum number of target sequences in each chunk. Memory management becomes important when aligning short queries to a large number of targets, which involves searching queries against a massive number of k-mers (equal in length to the shortest query) that have been extracted from targets. Adjust this parameter downward if your system runs out of memory during alignment; adjust this parameter upward to speed up alignment if you find that you are not memory-limited. Ideally, we would set this parameter using a heuristic function parameterized with the numbers and lengths of query and target sequences...",
-              "metavar": "INT",
-              "default": 25000,
               "choices": null,
               "required": false,
               "takes_value": true,
