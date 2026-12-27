@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2614,
+        "total_commits": 2616,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,12 +168,12 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 273
+            "2026": 275
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "in `anvi-trnaseq`, count reads with a truncated tRNA profile only once in each normalized sequence",
-        "latest_commit_hash": "0bff2b9d82fe2d5926403f8fa729a7f6807c2fb0",
-        "latest_commit_date": "24 December 2026"
+        "latest_commit_message": "in `anvi-trnaseq`, join modified sequences of the same tRNA that differ by an insertion or deletion",
+        "latest_commit_hash": "1b0180d7439ba0519476b405fa62b9e64d410670",
+        "latest_commit_date": "25 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,
