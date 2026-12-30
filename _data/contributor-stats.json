@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2616,
+        "total_commits": 2619,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,12 +168,12 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 275
+            "2026": 278
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "in `anvi-trnaseq`, join modified sequences of the same tRNA that differ by an insertion or deletion",
-        "latest_commit_hash": "1b0180d7439ba0519476b405fa62b9e64d410670",
-        "latest_commit_date": "25 December 2026"
+        "latest_commit_message": "in `anvi-trnaseq`, refuse to restart from an \"indels\" checkpoint that was written by an earlier version",
+        "latest_commit_hash": "baf08cb2c91e0923c9cad779aa723955c21d89f5",
+        "latest_commit_date": "29 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,
