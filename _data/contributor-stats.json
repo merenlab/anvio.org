@@ -14,7 +14,8 @@
             "2023": 227,
             "2024": 238,
             "2025": 526,
-            "2026": 601
+            "2026": 601,
+            "2027": 0
         },
         "top_file": "anvio/dbops.py",
         "latest_commit_message": "updates",
@@ -36,7 +37,8 @@
             "2023": 36,
             "2024": 24,
             "2025": 131,
-            "2026": 395
+            "2026": 395,
+            "2027": 0
         },
         "top_file": "anvio/structureops.py",
         "latest_commit_message": "better EcoPhylo test checks",
@@ -58,7 +60,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/inversions.py",
         "latest_commit_message": "cont only if contig stretches long enough #1970",
@@ -80,7 +83,8 @@
             "2023": 2,
             "2024": 0,
             "2025": 0,
-            "2026": 20
+            "2026": 20,
+            "2027": 0
         },
         "top_file": "anvio/variabilityops.py",
         "latest_commit_message": "Handle CLI programs with modes",
@@ -102,7 +106,8 @@
             "2023": 79,
             "2024": 36,
             "2025": 15,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/workflows/ecophylo/Snakefile",
         "latest_commit_message": "fix",
@@ -124,7 +129,8 @@
             "2023": 174,
             "2024": 221,
             "2025": 315,
-            "2026": 240
+            "2026": 240,
+            "2027": 0
         },
         "top_file": "anvio/kegg.py",
         "latest_commit_message": "add link to validation paper for anvi-run-kegg-kofams",
@@ -146,7 +152,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 1,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/drivers/metabat2.py",
         "latest_commit_message": "Fixed metbat2 parser",
@@ -168,7 +175,8 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 289
+            "2026": 289,
+            "2027": 0
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
         "latest_commit_message": "in the docs of tRNA-seq profile databases, explain more clearly how reads are assigned to tRNA seeds",
@@ -190,7 +198,8 @@
             "2023": 10,
             "2024": 132,
             "2025": 129,
-            "2026": 134
+            "2026": 134,
+            "2027": 0
         },
         "top_file": "anvio/panops.py",
         "latest_commit_message": "docstring update",
@@ -212,7 +221,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/data/interactive/js/charts.js",
         "latest_commit_message": "fix for manually colored genes",
@@ -234,7 +244,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/data/interactive/js/main.js",
         "latest_commit_message": "better cotextual accordion show",
@@ -256,7 +267,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/__init__.py",
         "latest_commit_message": "Fix for LinkMers.list_contigs(). Since we require all BAMs to have the same contigs, we'll just use the values from the first BAM file.",
@@ -278,7 +290,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/docs/__init__.py",
         "latest_commit_message": "fixed a typo",
@@ -300,7 +313,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/workflows/metagenomics/Snakefile",
         "latest_commit_message": "change Alon's bio",
@@ -322,7 +336,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/data/interactive/js/main.js",
         "latest_commit_message": "remove h5py dependency",
@@ -344,7 +359,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/utils.py",
         "latest_commit_message": "We can safely remove this now",
@@ -366,7 +382,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/taxoestimation.py",
         "latest_commit_message": "add some modifications lost during merging",
@@ -388,7 +405,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "sandbox/anvi-script-variability-to-vcf",
         "latest_commit_message": "Ordering sample IDs",
@@ -410,7 +428,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "sandbox/anvi-script-run-functional-enrichment-stats",
         "latest_commit_message": "address issue1828 with new lambda catches",
@@ -432,7 +451,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "sandbox/anvi-script-visualize-split-coverages",
         "latest_commit_message": "Add tests for xlim bug (#1481, #1482)",
@@ -454,7 +474,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/utils.py",
         "latest_commit_message": "Added quince-mode flag",
@@ -476,7 +497,8 @@
             "2023": 0,
             "2024": 1,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "sandbox/anvi-script-genbank-to-external-gene-calls",
         "latest_commit_message": "Update DEVELOPERS.yaml",
@@ -498,7 +520,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": ".github/workflows/ci.yml",
         "latest_commit_message": "added avatar",
@@ -520,7 +543,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -542,7 +566,8 @@
             "2023": 5,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/data/misc/PEOPLE/DEVELOPERS.yaml",
         "latest_commit_message": "fix typo",
@@ -564,7 +589,8 @@
             "2023": 0,
             "2024": 6,
             "2025": 0,
-            "2026": 36
+            "2026": 36,
+            "2027": 0
         },
         "top_file": "anvio/workflows/__init__.py",
         "latest_commit_message": "Revert \"Accept numpy integers in external gene calls\"",
@@ -586,7 +612,8 @@
             "2023": 21,
             "2024": 16,
             "2025": 1,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/cogs.py",
         "latest_commit_message": "Small bug fix in kaiju parser assuming 20 phylums",
@@ -608,7 +635,8 @@
             "2023": 8,
             "2024": 0,
             "2025": 0,
-            "2026": 5
+            "2026": 5,
+            "2027": 0
         },
         "top_file": "sandbox/anvi-script-reformat-bam",
         "latest_commit_message": "This was not using the class but relied on argparse.ArgumentParser",
@@ -630,7 +658,8 @@
             "2023": 0,
             "2024": 3,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/data/misc/PEOPLE/DEVELOPERS.yaml",
         "latest_commit_message": "fix the typo",
@@ -652,7 +681,8 @@
             "2023": 203,
             "2024": 313,
             "2025": 17,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/data/interactive/index.html",
         "latest_commit_message": "Add mode",
@@ -674,7 +704,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 10,
-            "2026": 11
+            "2026": 11,
+            "2027": 0
         },
         "top_file": "anvio/drivers/hmmer.py",
         "latest_commit_message": "Remove MUSCLE run_stdin wrapper",
@@ -696,7 +727,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 33,
-            "2026": 19
+            "2026": 19,
+            "2027": 0
         },
         "top_file": "anvio/workflows/metagenomics/__init__.py",
         "latest_commit_message": "update workflow contract tests to include QC module snakefiles",
@@ -718,7 +750,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 4,
-            "2026": 1
+            "2026": 1,
+            "2027": 0
         },
         "top_file": "anvio/docs/artifacts/variability-profile-txt.md",
         "latest_commit_message": "Update variability-profile-txt.md",
@@ -740,7 +773,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 4
+            "2026": 4,
+            "2027": 0
         },
         "top_file": "anvio/workflows/pangenomics/Snakefile",
         "latest_commit_message": "Add support for --I-know-this-is-not-a-good-idea flag in pangenomics workflow",
@@ -762,7 +796,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 20
+            "2026": 20,
+            "2027": 0
         },
         "top_file": "anvio/panrep.py",
         "latest_commit_message": "correct the default gap size",
@@ -784,7 +819,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 3
+            "2026": 3,
+            "2027": 0
         },
         "top_file": "anvio/docs/programs/anvi-gen-pan-representative.md",
         "latest_commit_message": "updated documentation for pan representative",
@@ -806,7 +842,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 2,
-            "2026": 12
+            "2026": 12,
+            "2027": 0
         },
         "top_file": "anvio/tables/__init__.py",
         "latest_commit_message": "updated rpm to cpm in all documentation",
@@ -828,7 +865,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 10
+            "2026": 10,
+            "2027": 0
         },
         "top_file": "anvio/data/interactive/js/main.js",
         "latest_commit_message": "Changed error that arrests plotting to warning when plotting values that are illegally transformed.",
@@ -850,7 +888,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 5
+            "2026": 5,
+            "2027": 0
         },
         "top_file": "anvio/docs/programs/anvi-split.md",
         "latest_commit_message": "Update anvi-split docs to reflect contig-only split mode. See issue 2605.",
@@ -872,7 +911,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 1
+            "2026": 1,
+            "2027": 0
         },
         "top_file": "anvio/data/misc/PEOPLE/AVATARS/anvio-yunjeong.png",
         "latest_commit_message": "added contributors details Guillermo, Mateu, Yunjeong",
@@ -894,7 +934,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 8
+            "2026": 8,
+            "2027": 0
         },
         "top_file": "anvio/summarizer.py",
         "latest_commit_message": "Update doc",
@@ -916,7 +957,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 2
+            "2026": 2,
+            "2027": 0
         },
         "top_file": "anvio/data/misc/PEOPLE/AVATARS/bio-daan.jpg",
         "latest_commit_message": "updated the GlobDB functions documentation markdown file",
@@ -938,7 +980,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -960,7 +1003,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -982,7 +1026,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1004,7 +1049,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 3
+            "2026": 3,
+            "2027": 0
         },
         "top_file": "anvio/cli/kofam_accessions_to_hmms_directory.py",
         "latest_commit_message": "fixed __authors__",
@@ -1026,7 +1072,8 @@
             "2023": 0,
             "2024": 2,
             "2025": 0,
-            "2026": 4
+            "2026": 4,
+            "2027": 0
         },
         "top_file": "anvio/__init__.py",
         "latest_commit_message": "Split AMRFinder.process into smaller methods",
@@ -1048,7 +1095,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1070,7 +1118,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1092,7 +1141,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 1
+            "2026": 1,
+            "2027": 0
         },
         "top_file": "anvio/data/misc/PEOPLE/CONTRIBUTORS.yaml",
         "latest_commit_message": "update contributor info for Chiara Vanni",
@@ -1114,7 +1164,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 2
+            "2026": 2,
+            "2027": 0
         },
         "top_file": "anvio/data/misc/PEOPLE/CONTRIBUTORS.yaml",
         "latest_commit_message": "new pic and profile",
@@ -1136,7 +1187,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1158,7 +1210,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1180,7 +1233,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1202,7 +1256,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 5
+            "2026": 5,
+            "2027": 0
         },
         "top_file": "anvio/data/misc/PEOPLE/CONTRIBUTORS.yaml",
         "latest_commit_message": "contributor info update",
@@ -1224,7 +1279,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/data/misc/PEOPLE/AVATARS/bio-dutter.jpg",
         "latest_commit_message": "add dutter to contributors",
@@ -1246,7 +1302,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/data/misc/PEOPLE/CONTRIBUTORS.yaml",
         "latest_commit_message": "Update CONTRIBUTORS.yaml",
@@ -1268,7 +1325,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1290,7 +1348,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1312,7 +1371,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1334,7 +1394,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1356,7 +1417,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 1,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": "anvio/data/misc/PEOPLE/AVATARS/MariaAVC.png",
         "latest_commit_message": "add maria valdez cabrera and sarah teichman to contributors, associated with statdivlab tutorials",
@@ -1378,7 +1440,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1400,7 +1463,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
@@ -1422,7 +1486,8 @@
             "2023": 0,
             "2024": 0,
             "2025": 0,
-            "2026": 0
+            "2026": 0,
+            "2027": 0
         },
         "top_file": null,
         "latest_commit_message": null,
