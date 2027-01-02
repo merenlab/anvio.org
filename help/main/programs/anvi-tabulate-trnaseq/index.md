@@ -53,6 +53,10 @@ This program generates a table, <span class="artifact-n">[seeds-specific-txt](/h
 
 anvi-tabulate-trnaseq also generates a table, <span class="artifact-n">[modifications-txt](/help/main/artifacts/modifications-txt)</span>, containing information on each predicted modification position in each seed, with one row per modification per seed per sample. This table includes four columns of position coverage counts of the four nucleotides.
 
+Seeds can be fragments that lack the 5' end of the tRNA. The coverage tables are blank at the missing positions. The variable loop and the D loop have different lengths in different tRNAs, and their lengths in a fragment are uncertain. The positions of nucleotides in a fragment are therefore taken from the most similar seed that is complete up to the 5' strand of the acceptor stem. If every such seed has more than 3 mismatches to the fragment, the positions are only known if the fragment has the D loop. Otherwise, the coverage tables are blank before the T arm, and the positions of modifications there are `NA` in <span class="artifact-n">[modifications-txt](/help/main/artifacts/modifications-txt)</span>.
+
+The anticodon and amino acid in the tables were given to the seed by <span class="artifact-p">[anvi-merge-trnaseq](/help/main/programs/anvi-merge-trnaseq)</span>, and can be wrong in a fragment that lacks the D loop.
+
 All tables include taxonomic annotations of the seeds; annotations are added to the <span class="artifact-n">[trnaseq-contigs-db](/help/main/artifacts/trnaseq-contigs-db)</span> by <span class="artifact-p">[anvi-run-trna-taxonomy](/help/main/programs/anvi-run-trna-taxonomy)</span>.
 
 

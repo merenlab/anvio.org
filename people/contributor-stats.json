@@ -161,7 +161,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2630,
+        "total_commits": 2639,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -175,13 +175,13 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 289,
+            "2026": 298,
             "2027": 0
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "in the docs of tRNA-seq profile databases, explain more clearly how reads are assigned to tRNA seeds",
-        "latest_commit_hash": "4da68dbca3e3312789341570e8bc451fef1b5148",
-        "latest_commit_date": "30 December 2026"
+        "latest_commit_message": "add tests of the placement of seeds and fragments in `anvi-integrate-trnaseq`, `anvi-compute-trnaseq-functional-affinity`, and `anvi-tabulate-trnaseq`",
+        "latest_commit_hash": "68141bfd5cfaab9f4233f875e26eaa3c95140367",
+        "latest_commit_date": "31 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,
